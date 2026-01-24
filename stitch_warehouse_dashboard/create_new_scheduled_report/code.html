@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create New Scheduled Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2b90d",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#121212",
+                        "surface-dark": "#1e1e1e",
+                        "input-dark": "#2a2a2a",
+                        "border-dark": "#3a3a3a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Inter", sans-serif;
+    -webkit-tap-highlight-color: transparent
+    }
+.ios-blur {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px)
+    }
+select {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBMdMDLU_eyYV1O3d9Hq7bYnWLfb5-CubO6fLIPLk05vFM9zP4CjjT_0rZr8H3UPuJat33gme5GHqE2zNAajRAKTKFR7UBa2hstnSLNXcdYx91fSqtvOFu_rRW9ouA1sO_cAfhymeMi4CJBnOFVF7rIw27dooFxs3SlNfaBw2Cn4JuzdKpgz5XVa8H76zjQDa_dizl8mcwLYudCOJhJ5txCZmSwEayKUNcFVpKJpD5Z5pJsgyBxyTeGNdQTOfyFKfrUFnBhxgCajG_S);
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col font-display">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-border-dark px-4 py-3 flex items-center justify-between">
+<button class="text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+            Cancel
+        </button>
+<h1 class="text-lg font-bold tracking-tight">New Scheduled Report</h1>
+<div class="w-12"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<div class="max-w-md mx-auto w-full">
+<!-- Section 1: Basic Info -->
+<div class="px-4 py-6 space-y-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-slate-500 dark:text-slate-400 ml-1 uppercase tracking-wider">Report Details</label>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl overflow-hidden shadow-sm">
+<!-- Report Title Input -->
+<div class="px-4 py-3 border-b border-slate-100 dark:border-border-dark">
+<label class="block text-xs font-medium text-slate-400 mb-1">Report Title</label>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 text-slate-900 dark:text-white placeholder:text-slate-500 text-base" placeholder="e.g. Weekly Rack Occupancy" type="text"/>
+</div>
+<!-- Report Type Selection -->
+<div class="px-4 py-3">
+<label class="block text-xs font-medium text-slate-400 mb-1">Report Type</label>
+<select class="w-full bg-transparent border-none p-0 focus:ring-0 text-slate-900 dark:text-white text-base cursor-pointer">
+<option value="rack">Rack Occupancy</option>
+<option value="inventory">Inventory Summary</option>
+<option value="damage">Damage Report</option>
+<option value="accessory">Accessories Usage</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Schedule Settings -->
+<div class="px-4 py-2 space-y-4">
+<label class="text-sm font-semibold text-slate-500 dark:text-slate-400 ml-1 uppercase tracking-wider">Schedule Settings</label>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl shadow-sm">
+<!-- Frequency Toggle -->
+<div class="p-4 border-b border-slate-100 dark:border-border-dark">
+<label class="block text-xs font-medium text-slate-400 mb-3 uppercase">Frequency</label>
+<div class="flex h-11 items-center justify-center rounded-lg bg-slate-100 dark:bg-input-dark p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-surface-dark has-[:checked]:shadow-sm text-slate-500 dark:text-slate-400 has-[:checked]:text-primary text-sm font-semibold transition-all">
+<span>Daily</span>
+<input checked="" class="sr-only" name="freq" type="radio" value="daily"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-surface-dark has-[:checked]:shadow-sm text-slate-500 dark:text-slate-400 has-[:checked]:text-primary text-sm font-semibold transition-all">
+<span>Weekly</span>
+<input class="sr-only" name="freq" type="radio" value="weekly"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-surface-dark has-[:checked]:shadow-sm text-slate-500 dark:text-slate-400 has-[:checked]:text-primary text-sm font-semibold transition-all">
+<span>Monthly</span>
+<input class="sr-only" name="freq" type="radio" value="monthly"/>
+</label>
+</div>
+</div>
+<!-- Time Picker Simulation -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<div>
+<p class="text-sm font-medium">Time of Day</p>
+<p class="text-xs text-slate-500">Report will be sent at this time</p>
+</div>
+</div>
+<input class="bg-slate-100 dark:bg-input-dark border-none rounded-lg px-3 py-2 text-primary font-bold text-sm focus:ring-1 focus:ring-primary" type="time" value="08:00"/>
+</div>
+</div>
+</div>
+<!-- Section 3: Delivery & Recipients -->
+<div class="px-4 py-6 space-y-4">
+<label class="text-sm font-semibold text-slate-500 dark:text-slate-400 ml-1 uppercase tracking-wider">Recipients &amp; Format</label>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl shadow-sm">
+<!-- Recipients Input -->
+<div class="p-4 border-b border-slate-100 dark:border-border-dark">
+<label class="block text-xs font-medium text-slate-400 mb-2 uppercase">Email Addresses</label>
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-xs font-semibold border border-primary/20">
+                                logistics@alumil.com
+                                <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-xs font-semibold border border-primary/20">
+                                admin@alumil.com
+                                <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
+</span>
+</div>
+<div class="relative">
+<input class="w-full bg-slate-100 dark:bg-input-dark border-none rounded-lg pl-3 pr-10 py-2.5 text-sm focus:ring-1 focus:ring-primary" placeholder="Add email address..." type="email"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 text-primary">
+<span class="material-symbols-outlined font-bold">add_circle</span>
+</button>
+</div>
+</div>
+<!-- File Format Toggle -->
+<div class="p-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<div>
+<p class="text-sm font-medium">Attachment Format</p>
+<p class="text-xs text-slate-500">Choose preferred file type</p>
+</div>
+</div>
+<div class="flex bg-slate-100 dark:bg-input-dark rounded-lg p-1">
+<button class="px-4 py-1.5 bg-white dark:bg-surface-dark text-primary text-xs font-bold rounded shadow-sm">CSV</button>
+<button class="px-4 py-1.5 text-slate-500 dark:text-slate-400 text-xs font-medium">PDF</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Note -->
+<div class="px-6 py-2">
+<p class="text-center text-xs text-slate-500 italic">
+                    The report will be automatically generated and sent to the selected recipients every Monday at 08:00 AM.
+                </p>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 right-0 bg-background-light/95 dark:bg-background-dark/95 ios-blur border-t border-slate-200 dark:border-border-dark px-4 pt-4 pb-8 safe-area-bottom">
+<div class="max-w-md mx-auto">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold py-4 rounded-xl shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined font-bold">save</span>
+                Save Schedule
+            </button>
+</div>
+</footer>
+</body></html>

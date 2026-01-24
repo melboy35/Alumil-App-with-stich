@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review Parsed Pick List Data</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eebd2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#121212",
+                        "card-dark": "#1e1e1e",
+                        "warning-amber": "#ffbf00"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased">
+<!-- Sticky Top Navigation -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary cursor-pointer">arrow_back_ios</span>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Review Pick List</h2>
+</div>
+<button class="text-primary text-sm font-bold tracking-wide uppercase">Select All</button>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-32">
+<!-- Summary Card Section -->
+<div class="p-4">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-lg bg-white dark:bg-card-dark border border-slate-200 dark:border-white/5 overflow-hidden">
+<div class="w-full bg-center bg-no-repeat aspect-[21/9] bg-cover" data-alt="Technical blueprint of aluminum window profiles" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAhE86XWfwzOTma0NZsbugEsIi1pmJHKnoBdPopbQFBiWxe80yXS6680XuJt-qdrydzaoYYNBc5dJNfgsaeAe3FGYhPsfp5FrENvMzsvzo_fhhQ4UvPVRZ7UhkxOH_IyS4rA7WB34LTin5gcBLwtacYE2xKHlq7KosN9CjEaAKE7zOC2dOLgEfaFJvLTsempJQ-huLFj0nR1MDZtlz6HrX6txWWEBjIYGOHDak_S10ehuhZ5EXk83UrkieT0ircAm6hf-EP2hUIPiLB");'>
+</div>
+<div class="flex flex-col gap-1 p-5">
+<p class="text-primary text-xs font-bold tracking-[0.1em] uppercase">Processing Complete</p>
+<h1 class="text-2xl font-extrabold tracking-tight">14 Items Extracted</h1>
+<div class="mt-4 space-y-2 border-t border-slate-100 dark:border-white/10 pt-4">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">business</span>
+<p class="text-sm font-medium">Customer: <span class="text-slate-900 dark:text-white">Alumil Systems Ltd.</span></p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">inventory_2</span>
+<p class="text-sm font-medium">Project ID: <span class="text-slate-900 dark:text-white">PO-98234</span></p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<p class="text-sm font-medium">Date: <span class="text-slate-900 dark:text-white">Oct 24, 2023</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- List Header -->
+<div class="px-4 flex items-center justify-between mb-2">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Extracted Items</h3>
+<span class="text-xs font-medium text-slate-400 italic">Verify all fields</span>
+</div>
+<!-- Item List -->
+<div class="flex flex-col gap-px bg-slate-200 dark:bg-white/5">
+<!-- Standard Item 1 -->
+<div class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 transition-colors active:bg-slate-50 dark:active:bg-white/5">
+<div class="flex items-start">
+<div class="flex size-6 items-center justify-center mt-1">
+<input checked="" class="h-5 w-5 rounded border-slate-300 dark:border-white/20 bg-transparent text-primary focus:ring-primary focus:ring-offset-background-dark focus:outline-none" type="checkbox"/>
+</div>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="flex justify-between items-start">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">M11000 - Profile 2.5m</p>
+<p class="text-slate-900 dark:text-white text-base font-bold">12 pcs</p>
+</div>
+<div class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm">Length: <span class="font-medium text-slate-700 dark:text-slate-200">2500mm</span></p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Code: <span class="font-medium text-slate-700 dark:text-slate-200">M11000-001</span></p>
+</div>
+</div>
+</div>
+<!-- Error State Item (Warning Highlighted) -->
+<div class="flex gap-4 bg-warning-amber/5 dark:bg-warning-amber/10 px-4 py-4 border-l-4 border-warning-amber">
+<div class="flex items-start">
+<div class="flex size-6 items-center justify-center mt-1">
+<input class="h-5 w-5 rounded border-warning-amber/50 bg-transparent text-warning-amber focus:ring-warning-amber focus:ring-offset-background-dark focus:outline-none" type="checkbox"/>
+</div>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<p class="text-warning-amber text-base font-bold leading-tight italic">Missing Description</p>
+<div class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+<p class="text-warning-amber/80 text-sm">Length: <span class="font-bold uppercase tracking-tighter">ERROR</span></p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Code: <span class="font-medium">M9660-ERR</span></p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="material-symbols-outlined text-warning-amber">warning</span>
+<p class="text-warning-amber text-xs font-bold mt-1 uppercase">MISSING QTY</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Standard Item 2 -->
+<div class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 transition-colors active:bg-slate-50 dark:active:bg-white/5">
+<div class="flex items-start">
+<div class="flex size-6 items-center justify-center mt-1">
+<input checked="" class="h-5 w-5 rounded border-slate-300 dark:border-white/20 bg-transparent text-primary focus:ring-primary focus:ring-offset-background-dark focus:outline-none" type="checkbox"/>
+</div>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="flex justify-between items-start">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">SMARTIA M6 - Gasket</p>
+<p class="text-slate-900 dark:text-white text-base font-bold">45 pcs</p>
+</div>
+<div class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm">Length: <span class="font-medium text-slate-700 dark:text-slate-200">6000mm</span></p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Code: <span class="font-medium text-slate-700 dark:text-slate-200">GASK-M6-02</span></p>
+</div>
+</div>
+</div>
+<!-- Standard Item 3 -->
+<div class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 transition-colors active:bg-slate-50 dark:active:bg-white/5">
+<div class="flex items-start">
+<div class="flex size-6 items-center justify-center mt-1">
+<input checked="" class="h-5 w-5 rounded border-slate-300 dark:border-white/20 bg-transparent text-primary focus:ring-primary focus:ring-offset-background-dark focus:outline-none" type="checkbox"/>
+</div>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="flex justify-between items-start">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">M11500 - Frame Profile</p>
+<p class="text-slate-900 dark:text-white text-base font-bold">8 pcs</p>
+</div>
+<div class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm">Length: <span class="font-medium text-slate-700 dark:text-slate-200">1200mm</span></p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Code: <span class="font-medium text-slate-700 dark:text-slate-200">M11500-A</span></p>
+</div>
+</div>
+</div>
+<!-- Error State Item 2 -->
+<div class="flex gap-4 bg-warning-amber/5 dark:bg-warning-amber/10 px-4 py-4 border-l-4 border-warning-amber">
+<div class="flex items-start">
+<div class="flex size-6 items-center justify-center mt-1">
+<input class="h-5 w-5 rounded border-warning-amber/50 bg-transparent text-warning-amber focus:ring-warning-amber focus:ring-offset-background-dark focus:outline-none" type="checkbox"/>
+</div>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Unknown Structural Bar</p>
+<div class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm">Length: <span class="font-medium text-slate-700 dark:text-slate-200">3000mm</span></p>
+<p class="text-warning-amber text-sm font-bold">Unrecognized Code</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="material-symbols-outlined text-warning-amber">error_outline</span>
+<p class="text-slate-900 dark:text-white text-base font-bold">2 pcs</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-background-dark/95 backdrop-blur-xl border-t border-slate-200 dark:border-white/10 px-4 pt-4 pb-8">
+<div class="max-w-md mx-auto">
+<button class="w-full bg-primary hover:bg-primary/90 text-slate-950 font-extrabold text-base py-4 rounded-xl shadow-[0_4px_20px_rgba(238,189,43,0.3)] transition-all flex items-center justify-center gap-2">
+<span>Confirm and Create Pick List</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<p class="text-center text-[10px] text-slate-400 dark:text-slate-500 mt-3 uppercase tracking-tighter">
+                By confirming, you validate 12 selected items for warehouse dispatch.
+            </p>
+</div>
+</footer>
+</body></html>

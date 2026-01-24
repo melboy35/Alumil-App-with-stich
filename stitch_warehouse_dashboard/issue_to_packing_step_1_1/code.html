@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Issue to Packing - Step 1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#F5B82E", // Alumil Gold
+              "background-light": "#F3F4F6",
+              "background-dark": "#0F172A",
+              "card-dark": "#1E293B",
+              "input-dark": "#334155",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "12px",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }.dark ::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1E293B;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<header class="sticky top-0 z-50 bg-slate-900 border-b border-slate-800 px-4 pt-4 pb-4">
+<div class="flex items-center gap-3 mb-4">
+<div class="bg-primary p-2 rounded-lg text-slate-900">
+<span class="material-icons-outlined block">shopping_cart</span>
+</div>
+<h1 class="text-xl font-bold text-white">Stage 1 - Issue to Packing</h1>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+<button class="bg-primary text-slate-900 p-2.5 rounded-xl flex-shrink-0 shadow-lg shadow-primary/20">
+<span class="material-icons-outlined block">trending_flat</span>
+</button>
+<button class="bg-slate-800 text-slate-400 p-2.5 rounded-xl flex-shrink-0">
+<span class="material-icons-outlined block">assignment</span>
+</button>
+<button class="bg-slate-800 text-slate-400 p-2.5 rounded-xl flex-shrink-0">
+<span class="material-icons-outlined block">warehouse</span>
+</button>
+<button class="bg-slate-800 text-slate-400 p-2.5 rounded-xl flex-shrink-0">
+<span class="material-icons-outlined block">settings</span>
+</button>
+<button class="bg-slate-800 text-slate-400 p-2.5 rounded-xl flex-shrink-0">
+<span class="material-icons-outlined block">home</span>
+</button>
+</div>
+</header>
+<main class="p-4 space-y-4 max-w-md mx-auto">
+<section class="bg-white dark:bg-card-dark rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-icons-outlined text-primary">assignment_ind</span>
+<h2 class="text-lg font-semibold tracking-tight">Pick List Information</h2>
+</div>
+<div class="space-y-5">
+<div>
+<label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">
+                        Customer PI Reference <span class="text-primary">*</span>
+</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-slate-50 dark:bg-input-dark border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Enter PI reference" type="text"/>
+<button class="bg-slate-100 dark:bg-slate-700 px-4 rounded-xl text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">Enter</button>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">
+                        Pick List Number <span class="text-primary">*</span>
+</label>
+<div class="flex gap-2">
+<div class="flex-1 bg-slate-50 dark:bg-input-dark border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-400 italic">
+                            Waiting for reference...
+                        </div>
+<button class="bg-slate-100 dark:bg-slate-700 px-4 rounded-xl text-sm font-semibold opacity-50 cursor-not-allowed">Enter</button>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">
+                        Packing Location <span class="text-primary">*</span>
+</label>
+<select class="w-full bg-slate-50 dark:bg-input-dark border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none appearance-none transition-all">
+<option value="">Select packing location...</option>
+<option value="loc1">Zone A - Main Warehouse</option>
+<option value="loc2">Zone B - Accessories</option>
+<option value="loc3">Zone C - Profiles</option>
+</select>
+</div>
+<button class="w-full bg-primary hover:bg-amber-500 text-slate-900 font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-[0.98] shadow-lg shadow-primary/20">
+<span class="material-icons-outlined">check_circle</span>
+                    Activate Pick List
+                </button>
+</div>
+</section>
+<section class="bg-white dark:bg-card-dark rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2">
+<span class="material-icons-outlined text-primary">warehouse</span>
+<h2 class="text-lg font-semibold tracking-tight">Bin Area</h2>
+</div>
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 rounded-full">No Active Pick List</span>
+</div>
+<div class="relative mb-4">
+<span class="material-icons-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-slate-50 dark:bg-input-dark border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Search Items (Code or Name)" type="text"/>
+</div>
+<button class="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-red-500 transition-colors px-1 py-2 text-sm font-medium">
+<span class="material-icons-outlined text-sm">delete_outline</span>
+                Clear Bin
+            </button>
+<div class="mt-6 border border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden">
+<div class="grid grid-cols-5 gap-2 p-3 bg-slate-50 dark:bg-slate-800/50 text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-700">
+<div class="col-span-1">Pick #</div>
+<div class="col-span-1">Code</div>
+<div class="col-span-1 text-center">Length</div>
+<div class="col-span-1 text-center">Alloy</div>
+<div class="col-span-1 text-right">Status</div>
+</div>
+<div class="py-12 px-4 flex flex-col items-center justify-center text-center opacity-40">
+<span class="material-icons-outlined text-4xl mb-2">inventory_2</span>
+<p class="text-xs font-medium">Activate a pick list above to start processing items in the bin area</p>
+</div>
+</div>
+</section>
+</main>
+<div class="h-8"></div>
+
+</body></html>

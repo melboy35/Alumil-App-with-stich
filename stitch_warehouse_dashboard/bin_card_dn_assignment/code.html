@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Bin Card DN Assignment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#F59E0B", // Amber/Gold from screenshot
+              "background-light": "#F3F4F6",
+              "background-dark": "#0F172A",
+              "card-dark": "#1E293B",
+              "input-dark": "#111827",
+              "accent-blue": "#3B82F6",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "12px",
+              "ios": "10px",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }.custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-card-dark/80 ios-blur border-b border-slate-200 dark:border-slate-800 px-4 pt-10 pb-4">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-icons-round text-primary">assignment</span>
+<h1 class="text-xl font-bold tracking-tight">Bin Card DN Assignment</h1>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg flex justify-center items-center text-slate-600 dark:text-slate-400">
+<span class="material-icons-round text-sm">inventory</span>
+</button>
+<button class="flex-1 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg flex justify-center items-center text-slate-600 dark:text-slate-400">
+<span class="material-icons-round text-sm">shopping_cart</span>
+</button>
+<button class="flex-1 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg flex justify-center items-center text-slate-600 dark:text-slate-400">
+<span class="material-icons-round text-sm">settings</span>
+</button>
+<button class="flex-1 py-2 bg-slate-800 dark:bg-primary/20 rounded-lg flex justify-center items-center text-slate-100 dark:text-primary">
+<span class="material-icons-round text-sm">home</span>
+</button>
+</div>
+</header>
+<main class="flex-1 p-4 space-y-4">
+<section class="bg-white dark:bg-card-dark rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-icons-round text-primary">filter_alt</span>
+<h2 class="text-lg font-semibold uppercase tracking-wider text-xs opacity-70">Filters &amp; Actions</h2>
+</div>
+<div class="space-y-4">
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 ml-1">Filter by Pick List Number</label>
+<input class="w-full bg-slate-50 dark:bg-input-dark border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Enter pick list number..." type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 ml-1">DN Number to Apply</label>
+<input class="w-full bg-slate-50 dark:bg-input-dark border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Enter DN number..." type="text"/>
+</div>
+<button class="w-full bg-primary hover:bg-amber-600 text-slate-900 font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-icons-round">check_circle</span>
+                    Apply DN to Filtered Items
+                </button>
+</div>
+</section>
+<section class="bg-white dark:bg-card-dark rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col">
+<div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-icons-round text-primary">list_alt</span>
+<h2 class="text-lg font-semibold uppercase tracking-wider text-xs opacity-70">Hard Allocated Movements</h2>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 active:scale-95">
+<span class="material-icons-round text-sm">refresh</span>
+                    Refresh
+                </button>
+</div>
+<div class="grid grid-cols-12 gap-2 px-5 py-3 bg-slate-50 dark:bg-slate-900/50 text-[10px] uppercase font-bold tracking-widest text-slate-500">
+<div class="col-span-4">Item Code</div>
+<div class="col-span-4">Item Name</div>
+<div class="col-span-3">Pick List #</div>
+<div class="col-span-1 text-right">Qty</div>
+</div>
+<div class="divide-y divide-slate-100 dark:divide-slate-800 overflow-y-auto max-h-[400px] custom-scrollbar">
+<div class="grid grid-cols-12 gap-2 px-5 py-4 items-start hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="col-span-4 text-xs font-mono font-bold break-all leading-tight text-slate-700 dark:text-slate-300">
+                        PR-021212ABX-00010014
+                    </div>
+<div class="col-span-4 text-[10px] leading-tight text-slate-500 dark:text-slate-400">
+                        M35018 AB X-0000 KAM ET AY
+                    </div>
+<div class="col-span-3 text-xs font-bold text-primary">PRL00024</div>
+<div class="col-span-1 text-right text-xs font-semibold">20</div>
+</div>
+<div class="grid grid-cols-12 gap-2 px-5 py-4 items-start hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="col-span-4 text-xs font-mono font-bold break-all leading-tight text-slate-700 dark:text-slate-300">
+                        PR-021212ABX-00010014
+                    </div>
+<div class="col-span-4 text-[10px] leading-tight text-slate-500 dark:text-slate-400">
+                        M35018 AB X-0000 KAM ET AY
+                    </div>
+<div class="col-span-3 text-xs font-bold text-primary">PRL00023</div>
+<div class="col-span-1 text-right text-xs font-semibold">10</div>
+</div>
+<div class="grid grid-cols-12 gap-2 px-5 py-4 items-start hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="col-span-4 text-xs font-mono font-bold break-all leading-tight text-slate-700 dark:text-slate-300">
+                        PR-018853ABX-0001ABX-00010011
+                    </div>
+<div class="col-span-4 text-[10px] leading-tight text-slate-500 dark:text-slate-400">
+                        M70023-G1 AB X-0000AB X-0000 KAM ET KI/TX
+                    </div>
+<div class="col-span-3 text-xs font-bold text-primary">PL2001</div>
+<div class="col-span-1 text-right text-xs font-semibold">12</div>
+</div>
+<div class="grid grid-cols-12 gap-2 px-5 py-4 items-start hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="col-span-4 text-xs font-mono font-bold break-all leading-tight text-slate-700 dark:text-slate-300">
+                        PR-019192ABX-0001ABX-00010011
+                    </div>
+<div class="col-span-4 text-[10px] leading-tight text-slate-500 dark:text-slate-400">
+                        M70023-G2 AB X-0000AB X-0000 KAM ET KI
+                    </div>
+<div class="col-span-3 text-xs font-bold text-primary">PL2001</div>
+<div class="col-span-1 text-right text-xs font-semibold">25</div>
+</div>
+<div class="grid grid-cols-12 gap-2 px-5 py-4 items-start hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="col-span-4 text-xs font-mono font-bold break-all leading-tight text-slate-700 dark:text-slate-300">
+                        PR-018853ABX-0001ABX-00010011
+                    </div>
+<div class="col-span-4 text-[10px] leading-tight text-slate-500 dark:text-slate-400">
+                        M70023-G1 AB X-0000AB X-0000 KAM ET KI/TX
+                    </div>
+<div class="col-span-3 text-xs font-bold text-primary">PL2000</div>
+<div class="col-span-1 text-right text-xs font-semibold">10</div>
+</div>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-800">
+<div class="bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Movements:</span>
+<span class="text-lg font-bold">5</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Waiting for DN</span>
+<span class="text-lg font-bold text-primary">2</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Closed</span>
+<span class="text-lg font-bold text-emerald-500">3</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<div class="h-8"></div>
+
+</body></html>

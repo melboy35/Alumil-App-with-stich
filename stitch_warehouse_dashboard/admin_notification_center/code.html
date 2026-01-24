@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Notification Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eccb13",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#181711",
+                        "card-dark": "#27251c",
+                        "critical-red": "#ff4d4d",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-white/10">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined cursor-pointer">arrow_back_ios</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">Notification Center</h2>
+<div class="flex w-12 items-center justify-end">
+<p class="text-primary text-sm font-bold leading-normal cursor-pointer whitespace-nowrap">Mark all</p>
+</div>
+</div>
+<!-- Tabs -->
+<div class="px-4">
+<div class="flex border-b border-slate-200 dark:border-white/10 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-slate-900 dark:text-white pb-3 pt-4" href="#">
+<p class="text-sm font-bold">All</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-[#b9b59d] pb-3 pt-4" href="#">
+<p class="text-sm font-bold">Critical</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-[#b9b59d] pb-3 pt-4" href="#">
+<p class="text-sm font-bold">System</p>
+</a>
+</div>
+</div>
+</header>
+<main class="flex flex-col max-w-md mx-auto">
+<!-- High Priority Section -->
+<section class="mt-4">
+<div class="flex items-center justify-between px-4 pb-2">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">High Priority</h3>
+<span class="bg-critical-red/20 text-critical-red text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Urgent</span>
+</div>
+<!-- Critical Discrepancy Alert Card -->
+<div class="px-4 py-2">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-xl bg-white dark:bg-card-dark border-l-4 border-critical-red overflow-hidden">
+<!-- Alert Visual Header -->
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-32 bg-center bg-no-repeat bg-cover relative" data-alt="Warehouse shelves with organized metal profiles" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDeNDOU6saJ3JFgPOAafguN3Go3zHVUfC60DmErdTEkIVrDCVRLEOsBwQCOZySDB0-pyyWGehYwvmArGnVqq9WIByVXcu-gWboXGwPtrl8QkWMSpwaCP5P7uQg2eNvrO2vjh-XRFr5ZGsI-obS2wxWHXdabgYMGMYsoSQ2yajPK-AhqXso6kROe-0EpZJNVPanIpv1AwGPzK7tkLdrX5hd2iM4b_oMnygAj37UxiqRJJZGy_-VzvOkkv2YWAenLM7zAlLhvTvfnhy0Z");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
+<span class="bg-critical-red text-white text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">report</span>
+                                CRITICAL DISCREPANCY
+                            </span>
+</div>
+</div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-3 p-4">
+<div>
+<div class="flex justify-between items-start">
+<p class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight">Rack B-12 Variance</p>
+<p class="text-slate-400 text-xs font-medium">10:45 AM</p>
+</div>
+<p class="text-slate-500 dark:text-[#b9b59d] text-base mt-1 font-medium leading-relaxed">
+                                Significant stock variance detected during automated scan. <span class="text-critical-red font-bold">142 units missing</span>.
+                            </p>
+</div>
+<div class="flex items-center gap-2 text-slate-400 text-sm">
+<span class="material-symbols-outlined text-sm">inventory_2</span>
+<span>Aluminium Profile X-204</span>
+</div>
+<button class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-primary text-background-dark text-base font-bold transition-all active:scale-95">
+<span class="truncate">Review Audit</span>
+<span class="material-symbols-outlined ml-2 text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Notifications Section -->
+<section class="mt-8 pb-10">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold px-4 mb-4">Recent Notifications</h3>
+<div class="space-y-1">
+<!-- Notification Item 1 -->
+<div class="px-4 py-3 flex items-start gap-4 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors border-b border-slate-100 dark:border-white/5">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-slate-900 dark:text-white text-sm font-bold">Shipment Arrived</p>
+<p class="text-slate-400 text-[10px]">24m ago</p>
+</div>
+<p class="text-slate-500 dark:text-[#b9b59d] text-xs leading-relaxed">PO #8821 (Premium Brackets) has been received and unloaded at Dock 4.</p>
+</div>
+</div>
+<!-- Notification Item 2 -->
+<div class="px-4 py-3 flex items-start gap-4 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors border-b border-slate-100 dark:border-white/5">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-slate-900 dark:text-white text-sm font-bold">Low Stock Warning</p>
+<p class="text-slate-400 text-[10px]">1h ago</p>
+</div>
+<p class="text-slate-500 dark:text-[#b9b59d] text-xs leading-relaxed">System alert: Accessory kit 'ALU-FIX-9' dropped below reorder point (50 units).</p>
+</div>
+</div>
+<!-- Notification Item 3 -->
+<div class="px-4 py-3 flex items-start gap-4 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors border-b border-slate-100 dark:border-white/5">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-[#b9b59d]">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-slate-900 dark:text-white text-sm font-bold">New Inventory Entry</p>
+<p class="text-slate-400 text-[10px]">3h ago</p>
+</div>
+<p class="text-slate-500 dark:text-[#b9b59d] text-xs leading-relaxed">Manager 'K. Papadopoulos' updated stock levels for Zone C.</p>
+</div>
+</div>
+<!-- Notification Item 4 -->
+<div class="px-4 py-3 flex items-start gap-4 opacity-70 border-b border-slate-100 dark:border-white/5">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-white/10 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-slate-900 dark:text-white text-sm font-bold">System Maintenance</p>
+<p class="text-slate-400 text-[10px]">Yesterday</p>
+</div>
+<p class="text-slate-500 dark:text-[#b9b59d] text-xs leading-relaxed">The warehouse DB backup completed successfully at 03:00 AM.</p>
+</div>
+</div>
+</div>
+<!-- View All Footer -->
+<div class="mt-4 px-4">
+<button class="w-full py-3 text-primary text-sm font-bold flex items-center justify-center gap-2 border border-primary/20 rounded-lg">
+<span>Load older notifications</span>
+<span class="material-symbols-outlined text-sm">history</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Simple Bottom Navigation (iOS Style) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-lg border-t border-slate-200 dark:border-white/10 pb-6 pt-2 px-8 flex justify-between items-center z-50">
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Dashboard</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">inventory</span>
+<span class="text-[10px]">Inventory</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<div class="relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 -right-1 block h-2 w-2 rounded-full bg-critical-red ring-2 ring-white dark:ring-background-dark"></span>
+</div>
+<span class="text-[10px]">Alerts</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">Account</span>
+</div>
+</nav>
+</body></html>

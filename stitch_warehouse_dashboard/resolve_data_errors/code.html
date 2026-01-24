@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resolve Data Errors - Alumil Warehouse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eebd2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221d10",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-start text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">close</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center uppercase tracking-wider">Resolve Errors</h2>
+<div class="flex w-10 items-center justify-end">
+<p class="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0">Skip</p>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto">
+<!-- ProgressBar -->
+<div class="flex flex-col gap-3 p-4">
+<div class="flex gap-6 justify-between items-center">
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal">Remaining Errors</p>
+<p class="text-slate-900 dark:text-white text-xs font-bold leading-normal px-2 py-1 bg-primary/20 rounded">4 of 12</p>
+</div>
+<div class="rounded-full bg-slate-200 dark:bg-[#332d19] overflow-hidden">
+<div class="h-1.5 rounded-full bg-primary" style="width: 33%;"></div>
+</div>
+</div>
+<!-- Section Header: Unidentified Data -->
+<div class="px-4 pt-4 pb-2">
+<h3 class="text-slate-500 dark:text-[#c9bb92] text-xs font-extrabold uppercase tracking-widest">Unidentified Data</h3>
+</div>
+<!-- Raw Data Card -->
+<div class="p-4 pt-0 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-lg bg-white dark:bg-[#332d19] border-l-4 border-primary">
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 p-4">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-sm">warning</span>
+<p class="text-primary text-xs font-bold uppercase">Amber Error Indicator</p>
+</div>
+<p class="text-slate-900 dark:text-white text-2xl font-extrabold leading-tight tracking-tight">M11-000? 6M</p>
+<div class="mt-2 flex items-center gap-2 bg-slate-100 dark:bg-black/20 p-2 rounded">
+<span class="material-symbols-outlined text-slate-400 text-sm">description</span>
+<p class="text-slate-500 dark:text-[#c9bb92] text-sm font-medium">Raw PDF text: <span class="italic font-mono">'M11-000? 6M'</span></p>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Header: Map Action -->
+<div class="px-4 pt-6 pb-2">
+<h3 class="text-slate-500 dark:text-[#c9bb92] text-xs font-extrabold uppercase tracking-widest">Map to Correct Item</h3>
+</div>
+<!-- Search Input Component -->
+<div class="px-4 pb-4">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-4 bg-white dark:bg-[#332d19] border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="Search Alumil database..." type="text" value="M11000"/>
+</div>
+</div>
+<!-- Map Result Card (Mapped Item) -->
+<div class="px-4 pb-20 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-lg bg-white dark:bg-[#332d19] overflow-hidden border border-primary/30">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Technical drawing of an aluminum window profile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBtb0ZeezuCtzr8Dn_aUM3_JXpzzsbE0lltv8U8jquEdobjOYZAkwyvsQ6fytP9GC1ZTrUx1IC_B5lmu2Z1vXPizaGKgA7DWLgDrzf9oGSfEM1xjxslHkiVAaE0TW1Kt1ftqtBGfGhoDjiZbXppSrNNkQefEOBEZ6ZoS63oxZPdwf7pul4WRB7l7vyNAx9XdomNJAXgHR_yI3T-AF3k_6f43ay5pMniVdu6kDnnrsFlT8FiZsvVXXjFp1w5pFnvDPv89YCxkZXa8KyR");'>
+<div class="w-full h-full bg-black/40 flex items-end p-4">
+<span class="bg-primary text-black text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-tighter">Verified Match</span>
+</div>
+</div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-1 p-4">
+<p class="text-primary text-xs font-bold leading-normal uppercase">Alumil M11000 Series</p>
+<p class="text-slate-900 dark:text-white text-xl font-extrabold leading-tight tracking-tight">M11000 AL-Profile 6m</p>
+<div class="flex flex-wrap gap-2 mt-2">
+<div class="flex items-center gap-1 bg-slate-100 dark:bg-black/30 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-slate-400">straighten</span>
+<span class="text-xs text-slate-600 dark:text-slate-300">6000 mm</span>
+</div>
+<div class="flex items-center gap-1 bg-slate-100 dark:bg-black/30 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-slate-400">palette</span>
+<span class="text-xs text-slate-600 dark:text-slate-300">Mill Finish</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom Action -->
+<footer class="p-4 bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800">
+<button class="w-full bg-primary hover:bg-primary/90 text-black text-base font-extrabold py-4 rounded-xl shadow-lg transition-transform active:scale-[0.98] flex items-center justify-center gap-2">
+<span>RESOLVE &amp; NEXT</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</footer>
+</body></html>

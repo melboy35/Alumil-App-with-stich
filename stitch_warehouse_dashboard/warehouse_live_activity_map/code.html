@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Warehouse Live Activity Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d125f4",
+                        "background-light": "#f8f5f8",
+                        "background-dark": "#1f1022",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glow-blue { box-shadow: 0 0 12px rgba(0, 122, 255, 0.6); }
+        .glow-green { box-shadow: 0 0 12px rgba(52, 199, 89, 0.6); }
+        .glow-amber { box-shadow: 0 0 12px rgba(255, 204, 0, 0.6); }
+        .glow-primary { box-shadow: 0 0 15px rgba(209, 37, 244, 0.5); }
+        
+        @keyframes pulse-dot {
+            0% { transform: scale(0.9); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(0.9); opacity: 1; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-dot 2s infinite ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden select-none">
+<!-- Top App Bar -->
+<header class="relative flex flex-col bg-background-light dark:bg-background-dark/80 backdrop-blur-md z-30">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-primary flex size-12 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">dashboard_customize</span>
+</div>
+<div class="flex-1 px-2">
+<div class="flex items-center gap-2">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Warehouse Live Map</h2>
+<div class="size-2 bg-red-500 rounded-full animate-pulse"></div>
+</div>
+<p class="text-xs text-slate-500 dark:text-primary/70 font-medium">Alumil Sector B • Real-time</p>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="flex size-10 items-center justify-center rounded-xl bg-slate-200 dark:bg-primary/20 text-slate-900 dark:text-white">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-3 px-4 py-2 overflow-x-auto no-scrollbar">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary px-4 shadow-lg shadow-primary/20">
+<p class="text-white text-xs font-bold leading-normal">All Areas</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-[#251b27] px-4 border border-blue-500/30">
+<div class="size-2 rounded-full bg-blue-500"></div>
+<p class="text-slate-700 dark:text-blue-400 text-xs font-medium">Picking</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-[#251b27] px-4 border border-green-500/30">
+<div class="size-2 rounded-full bg-green-500"></div>
+<p class="text-slate-700 dark:text-green-400 text-xs font-medium">Restocking</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-[#251b27] px-4 border border-amber-500/30">
+<div class="size-2 rounded-full bg-amber-500"></div>
+<p class="text-slate-700 dark:text-amber-400 text-xs font-medium">Conflicts</p>
+</div>
+</div>
+</header>
+<!-- Map View -->
+<main class="relative flex-1 h-[calc(100vh-140px)] w-full bg-[#110813] overflow-hidden">
+<!-- Abstract Floor Plan Representation -->
+<div class="absolute inset-0 p-4 grid grid-cols-6 grid-rows-8 gap-3 opacity-90">
+<!-- Racks - Row 1 -->
+<div class="col-span-1 row-span-2 rounded-md bg-slate-800/40 border border-white/5 flex items-center justify-center text-[10px] text-white/20">A1</div>
+<div class="col-span-1 row-span-2 rounded-md bg-blue-600/30 border border-blue-500 glow-blue flex items-center justify-center text-[10px] text-blue-200 font-bold">A2</div>
+<div class="col-span-1 row-span-2 rounded-md bg-slate-800/40 border border-white/5 flex items-center justify-center text-[10px] text-white/20">A3</div>
+<div class="col-span-1 row-span-2 rounded-md bg-green-600/30 border border-green-500 glow-green flex items-center justify-center text-[10px] text-green-200 font-bold">A4</div>
+<div class="col-span-1 row-span-2 rounded-md bg-slate-800/40 border border-white/5 flex items-center justify-center text-[10px] text-white/20">A5</div>
+<div class="col-span-1 row-span-2 rounded-md bg-slate-800/40 border border-white/5 flex items-center justify-center text-[10px] text-white/20">A6</div>
+<!-- Racks - Row 2 (Middle Aisle) -->
+<div class="col-span-6 h-8 self-center border-y border-white/5 bg-white/5 flex items-center px-4">
+<span class="text-[8px] tracking-[0.3em] uppercase text-white/30 font-bold">Main Transit Corridor</span>
+</div>
+<!-- Racks - Row 3 -->
+<div class="col-span-1 row-span-2 rounded-md bg-amber-600/30 border border-amber-500 glow-amber flex items-center justify-center text-[10px] text-amber-200 font-bold animate-pulse-slow">B1</div>
+<div class="col-span-1 row-span-2 rounded-md bg-slate-800/40 border border-white/5 flex items-center justify-center text-[10px] text-white/20">B2</div>
+<div class="col-span-1 row-span-2 rounded-md bg-blue-600/30 border border-blue-500 glow-blue flex items-center justify-center text-[10px] text-blue-200 font-bold">B3</div>
+<div class="col-span-1 row-span-2 rounded-md bg-slate-800/40 border border-white/5 flex items-center justify-center text-[10px] text-white/20">B4</div>
+<div class="col-span-1 row-span-2 rounded-md bg-slate-800/40 border border-white/5 flex items-center justify-center text-[10px] text-white/20">B5</div>
+<div class="col-span-1 row-span-2 rounded-md bg-green-600/30 border border-green-500 glow-green flex items-center justify-center text-[10px] text-green-200 font-bold">B6</div>
+<!-- Racks - Row 4 -->
+<div class="col-span-2 row-span-1 rounded-md bg-primary/20 border border-primary glow-primary flex items-center justify-center text-[10px] text-primary font-bold">LOADING ZONE</div>
+<div class="col-span-2 row-span-1 rounded-md bg-slate-800/40 border border-white/5 flex items-center justify-center text-[10px] text-white/20">C1</div>
+<div class="col-span-2 row-span-1 rounded-md bg-slate-800/40 border border-white/5 flex items-center justify-center text-[10px] text-white/20">C2</div>
+</div>
+<!-- Staff Avatars Floating on Map -->
+<div class="absolute top-[25%] left-[30%] animate-pulse-slow group">
+<div class="size-8 rounded-full border-2 border-primary bg-primary/40 flex items-center justify-center overflow-hidden">
+<img class="size-full object-cover" data-alt="Portrait of a male staff member" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuJIcj8brPQOstSk4SD-pZpHAPpDBjAgDejuT9CL-V_IxuvSTjCRpDie5mbB9dVDKUxYO_Eoc_5wR8wxD85FHKhr3c2jln7P66JyORot9txY3kVvyznUutKrkg14ZPfTb9FYGbX8iCrK4KRCX8UBFlbUWniAvSxNlOrkH0GHVK1oha8WzSzGHYi8z06Pt3i00c2AG-jEUkRqdsajGo1R8D0IjXhLdWQW4PNazelg1NEXQcKYObGXT_0B09ORCSm_ytRty1ODb1x2b0"/>
+</div>
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-black/80 px-2 py-0.5 rounded text-[10px] whitespace-nowrap border border-white/10">John D.</div>
+</div>
+<div class="absolute top-[60%] left-[65%] animate-pulse-slow">
+<div class="size-8 rounded-full border-2 border-green-500 bg-green-500/40 flex items-center justify-center overflow-hidden">
+<img class="size-full object-cover" data-alt="Portrait of a female staff member" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwX12fRDfCp8NUFpaCA7DUEcSEqptpcRdqy_nYwfB7JInQzwFyNeUFT08mGMqiFDh4LBeNOWwq-VQ_GuF04yuh6-fijaSBIi-t9_NiAR-afZY3akJ9WLAcqpXPrmM19XJABgsGimsP9q5ucy7Zq7apH1RveScurtiAfTlEcW0scb_NsPeAF_i9m42l-FpQfW_NsquuhI2Wb9t-ZEda36y1UaTT8icUzzGJPkUWcuvKP1Ot5-s5ub2Y7PBRQkCJuZC-9YCQfaycdDWa"/>
+</div>
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-black/80 px-2 py-0.5 rounded text-[10px] whitespace-nowrap border border-white/10">Elena R.</div>
+</div>
+<!-- Map Controls -->
+<div class="absolute bottom-32 right-4 flex flex-col gap-2">
+<button class="flex size-11 items-center justify-center rounded-xl bg-background-dark/80 backdrop-blur-md border border-white/10 text-white shadow-xl">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="flex size-11 items-center justify-center rounded-xl bg-background-dark/80 backdrop-blur-md border border-white/10 text-white shadow-xl">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="flex size-11 items-center justify-center rounded-xl bg-primary text-white shadow-xl shadow-primary/30 mt-2">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<!-- Live Feed Ticker -->
+<div class="absolute bottom-20 left-0 right-0 h-10 bg-black/60 backdrop-blur-md border-y border-white/5 flex items-center overflow-hidden">
+<div class="flex items-center gap-4 px-4 whitespace-nowrap">
+<span class="flex items-center gap-1.5 text-primary text-[10px] font-bold uppercase tracking-wider shrink-0">
+<span class="size-1.5 rounded-full bg-primary animate-pulse"></span>
+                    Live Feed
+                </span>
+<div class="h-4 w-[1px] bg-white/10"></div>
+<p class="text-xs text-white/80 font-medium">
+<span class="text-white">John D.</span> completed Pick List <span class="text-primary font-bold">#552</span>
+</p>
+<div class="size-1 rounded-full bg-white/20"></div>
+<p class="text-xs text-white/80 font-medium">
+<span class="text-white">Elena R.</span> started Restocking Rack <span class="text-green-400 font-bold">A4</span>
+</p>
+</div>
+</div>
+</main>
+<!-- Bottom Sheet Mini-Dashboard (Active Selection) -->
+<div class="fixed inset-x-0 bottom-0 z-40 flex flex-col items-stretch bg-background-light dark:bg-[#1a0f1d] rounded-t-xl border-t border-white/10 shadow-2xl">
+<button class="flex h-6 w-full items-center justify-center">
+<div class="h-1.5 w-12 rounded-full bg-slate-400 dark:bg-primary/30"></div>
+</button>
+<div class="px-5 pb-8 pt-2">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold dark:text-white">Sector B - Row 03</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="flex items-center gap-1 text-[10px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider border border-blue-500/30">
+                            Picking Active
+                        </span>
+<span class="text-slate-400 text-xs">Updated 2m ago</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black text-primary">84%</p>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Occupancy</p>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-slate-200 dark:bg-white/5 rounded-full mb-6 overflow-hidden">
+<div class="h-full bg-primary rounded-full shadow-[0_0_8px_rgba(209,37,244,0.5)]" style="width: 84%"></div>
+</div>
+<div class="space-y-4">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest">Active Tasks</p>
+<!-- Task Card 1 -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-white/5">
+<div class="size-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold dark:text-white">Order #AL-8922</p>
+<p class="text-xs text-slate-500">Pick: 12 units (Aluminum Extrusions)</p>
+</div>
+<div class="text-right">
+<div class="flex items-center gap-1">
+<div class="size-6 rounded-full border-2 border-background-dark overflow-hidden">
+<img class="size-full object-cover" data-alt="Staff avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPuJJx94DiaiQ-oRHUB27btRQt_-rJmkfrIBf_Sip0CoBakLZgtjKrLEKTukLM9Q1fqko4EaKXYwKZfYLoPy-8P01etrn9fatyjqU-tVKxLFvNeGivxKxItuVOsdCZmwUYdCfvn_mBlfC0U-4MIhX0FaVEyH5jJZnvSM3JtRWyjE1E25Z0QCl3j2bH2khXXZpwZmkDo4O-Yr0Z1Zq937dEhj1vQXOWVPqP4j2W2USVIVIdp7tAG48SxNdy2Ofq2DKRVw9_CWZGFL3a"/>
+</div>
+<span class="text-xs font-bold dark:text-white">John D.</span>
+</div>
+</div>
+</div>
+<!-- Task Card 2 -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-white/5">
+<div class="size-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold dark:text-white">Inventory Sync</p>
+<p class="text-xs text-slate-500">Conflict reported in bin B3-4</p>
+</div>
+<button class="px-3 py-1.5 bg-primary rounded-lg text-xs font-bold">Resolve</button>
+</div>
+</div>
+</div>
+<!-- iOS Home Indicator Spacing -->
+<div class="h-6 bg-transparent"></div>
+</div>
+</body></html>

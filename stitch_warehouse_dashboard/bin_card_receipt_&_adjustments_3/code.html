@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Damaged Goods Report Summary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FBBF24", // Gold
+                        danger: "#EF4444", // Red
+                        "background-dark": "#0F172A",
+                        "card-dark": "#1E293B",
+                        "accent-dark": "#334155",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Inter', sans-serif;
+                -webkit-tap-highlight-color: transparent;
+                @apply bg-background-dark text-slate-100;
+            }
+        }
+        .ios-safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar {
+            @apply rounded-t-md transition-all duration-500;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="dark min-h-screen pb-32">
+<header class="bg-slate-950 p-6 pt-12 rounded-b-[32px] shadow-lg border-b border-slate-800">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="bg-danger/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-danger text-2xl font-bold">broken_image</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-white leading-tight">Damaged Goods</h1>
+<p class="text-xs text-slate-400">Management Summary</p>
+</div>
+</div>
+<button class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full flex items-center gap-2 text-sm font-medium">
+<span>This Month</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-card-dark/50 border border-slate-800 p-3 rounded-2xl">
+<p class="text-[10px] font-bold text-slate-500 uppercase mb-1">Total Items</p>
+<p class="text-lg font-bold text-white leading-none">142</p>
+<div class="flex items-center text-[10px] text-danger mt-1 font-bold">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 12%
+                </div>
+</div>
+<div class="bg-card-dark/50 border border-slate-800 p-3 rounded-2xl">
+<p class="text-[10px] font-bold text-slate-500 uppercase mb-1">Loss Value</p>
+<p class="text-lg font-bold text-primary leading-none">€8,420</p>
+<div class="flex items-center text-[10px] text-danger mt-1 font-bold">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 8%
+                </div>
+</div>
+<div class="bg-card-dark/50 border border-slate-800 p-3 rounded-2xl">
+<p class="text-[10px] font-bold text-slate-500 uppercase mb-1">Top Reason</p>
+<p class="text-xs font-bold text-white leading-tight mt-1">Forklift Mishap</p>
+<p class="text-[10px] text-slate-500 font-medium">42 reports</p>
+</div>
+</div>
+</header>
+<main class="p-4 space-y-6">
+<section class="bg-card-dark rounded-2xl p-5 border border-slate-800">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-bold text-sm text-slate-300 uppercase tracking-wider">Damage by Category</h2>
+<div class="flex gap-4 text-[10px]">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-slate-400">Profiles</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-slate-500"></span>
+<span class="text-slate-400">Accessories</span>
+</div>
+</div>
+</div>
+<div class="flex items-end justify-between h-32 px-2 gap-4">
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full flex gap-1 items-end h-full">
+<div class="bg-primary chart-bar w-1/2 h-[80%]"></div>
+<div class="bg-slate-600 chart-bar w-1/2 h-[40%]"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-bold">WK 1</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full flex gap-1 items-end h-full">
+<div class="bg-primary chart-bar w-1/2 h-[65%]"></div>
+<div class="bg-slate-600 chart-bar w-1/2 h-[55%]"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-bold">WK 2</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full flex gap-1 items-end h-full">
+<div class="bg-primary chart-bar w-1/2 h-[95%]"></div>
+<div class="bg-slate-600 chart-bar w-1/2 h-[30%]"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-bold">WK 3</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full flex gap-1 items-end h-full">
+<div class="bg-primary chart-bar w-1/2 h-[75%]"></div>
+<div class="bg-slate-600 chart-bar w-1/2 h-[50%]"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-bold">WK 4</span>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-bold text-slate-100 flex items-center gap-2">
+                    Recent Damage Reports
+                    <span class="bg-danger text-white text-[10px] px-1.5 py-0.5 rounded-full">LIVE</span>
+</h2>
+<button class="text-primary text-xs font-bold">View All</button>
+</div>
+<div class="bg-card-dark rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
+<div class="p-4 flex gap-4">
+<div class="relative w-20 h-20 rounded-xl bg-slate-800 overflow-hidden shrink-0 border border-slate-700">
+<img alt="Product" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDURaAPxUnfGDJh3xB0N-WI1QbSHgjQiSpwNhIuxC6qY1l-h142mCCeDd0vc5vuIoyc8ghpoksq5Oxx25XkNVZJW_XHnvPQovohk3vPoGgCUj5XIUDjtBfPFz6B5JnlasqKR9eU3sap8RCz2M8NfNCZANwV1WDJRCvZQQlcgXmRbkqk3eqPwHVKdb7pSNm4iWiV42p47HTin5gq-q6kpWIpoEsyu18_ClBko9WrddYe2IpcSONN_SS0tsW7S99DmIgOlD_jDTndGSkr"/>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur p-1 rounded-md">
+<span class="material-symbols-outlined text-white text-sm">view_in_ar</span>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-white font-bold text-sm truncate">PR-019192ABX-0001</h3>
+<span class="text-danger font-bold text-sm">-€342.00</span>
+</div>
+<p class="text-slate-400 text-[11px] mt-0.5">Aluminum Profile - Silver Anodized</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-slate-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white">person</span>
+</div>
+<span class="text-[11px] text-slate-400">Admin: Marko K.</span>
+</div>
+<span class="text-[10px] text-slate-500">2h ago</span>
+</div>
+</div>
+</div>
+<div class="bg-slate-900/50 p-3 border-t border-slate-800 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-800 overflow-hidden border border-slate-700 shrink-0">
+<img alt="Evidence" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfsCTFAi_WxegpeveTBgkyhxRw6UGGesQJQQG4OsumwOGmz7CWov212Z93wJRqoCXzO9jrsrvzpxb9Ray3VjcPBfd0wK8L0gUZJJuss23PqTEvr_YaQZhRSwnORgWa4yRXS181wZNVZ4YP2kEdLiJXq_NKAsod1fzionnMA3WM5cnw2UEmPU_agSg9qc7q0Hp8HQ3nRTGC6YvtzomNqPZIS8KNE4dyzkfje6yQaXzOAjZOiGzDfAJ7pHwcAl5HSIflVjZWmBfp96yh"/>
+</div>
+<p class="text-[11px] text-slate-400 italic">"Structural dent during unloading. Front section unusable..."</p>
+</div>
+</div>
+<div class="bg-card-dark rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
+<div class="p-4 flex gap-4">
+<div class="relative w-20 h-20 rounded-xl bg-slate-800 overflow-hidden shrink-0 border border-slate-700">
+<img alt="Product" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9ZDaai0AgVEWmx9I-zV4ThIhmVeuOVJx_DB33p665iOqbh7nZFcPRqJprzK2hD83LOaT6rrwPkfFoxWn-yLNR2PXS0-UA_H_ckLKUHkZkLQV-GtdwusUfEXR4hAGqVL1MUQfJTOA7-ovV3V5f5-f3cDbqafHhIXa6MrhwVoIbwaFGMKUIm6elqYiut_2lHLNj3Dgdw-QDDUjtfjaJt3RTNZbM06HwVjZaIkN2KJGajR3XxfF3O_BMzILhD96KKRFOUWqVMMyRetax"/>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur p-1 rounded-md">
+<span class="material-symbols-outlined text-white text-sm">construction</span>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-white font-bold text-sm truncate">AC-045-BK-LOCK</h3>
+<span class="text-danger font-bold text-sm">-€18.50</span>
+</div>
+<p class="text-slate-400 text-[11px] mt-0.5">Satin Black Handle Lock Mechanism</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-slate-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white">person</span>
+</div>
+<span class="text-[11px] text-slate-400">Admin: Elena V.</span>
+</div>
+<span class="text-[10px] text-slate-500">5h ago</span>
+</div>
+</div>
+</div>
+<div class="bg-slate-900/50 p-3 border-t border-slate-800 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-800 overflow-hidden border border-slate-700 shrink-0">
+<img alt="Evidence" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrLrpru_oHpyV5FxlWfgfVwREKZGEyOw-nR1CtgsTy_ncqt4qeJZKx69jk0xNXKJsYXKAlIDudmvyTBbzQhuJC_JGO-LGGy8ImrHkdjP8SbelpO5V_LC7DdEIHW1DPKMRz2anBtp6GrMgOZAkaONXcW0Bpq3dJRI9IkbMX6hGrSbVgd7KzESjmaiRSoIvfVexzC3G5PX-QKrwt3VfZ8aMEsyJEBW-xM1vEEMOoxL60iuyEAQ1YvAYISOww7MW5yq4Vpw4tAYdMIv3O"/>
+</div>
+<p class="text-[11px] text-slate-400 italic">"Corrosion found inside packaging box. Lot quality check failed."</p>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 px-6 py-2 flex justify-around items-center z-50 ios-safe-bottom">
+<button class="flex flex-col items-center p-2 text-primary">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] mt-1 font-bold">Summary</span>
+</button>
+<button class="flex flex-col items-center p-2 text-slate-400">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] mt-1 font-medium">Stock</span>
+</button>
+<div class="relative -top-5">
+<button class="w-14 h-14 bg-primary text-slate-950 rounded-full shadow-lg shadow-primary/30 flex items-center justify-center border-4 border-background-dark">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center p-2 text-slate-400">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="text-[10px] mt-1 font-medium">Logs</span>
+</button>
+<button class="flex flex-col items-center p-2 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] mt-1 font-medium">Admin</span>
+</button>
+</div>
+
+</body></html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Substitution Audit Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eccb13",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#181711",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen">
+<div class="relative flex h-full w-full flex-col max-w-[480px] mx-auto overflow-x-hidden border-x border-white/5 shadow-2xl">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-background-dark/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary cursor-pointer">arrow_back_ios</span>
+<h1 class="text-lg font-bold tracking-tight">Substitution Audit</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/70">search</span>
+<span class="material-symbols-outlined text-white/70">tune</span>
+</div>
+</header>
+<!-- Stats Section -->
+<section class="p-4 grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-4 bg-white/5 border border-white/10">
+<p class="text-white/60 text-xs font-medium uppercase tracking-wider">Total Weekly</p>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold leading-none">124</p>
+<p class="text-[#0bda20] text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">trending_up</span> 5%
+                    </p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-4 bg-white/5 border border-primary/20">
+<p class="text-primary/70 text-xs font-medium uppercase tracking-wider">High Impact</p>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold leading-none text-primary">12</p>
+<p class="text-[#fa4238] text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">error</span> -2%
+                    </p>
+</div>
+</div>
+</section>
+<!-- Tabs -->
+<nav class="px-4">
+<div class="flex border-b border-white/10 gap-8">
+<a class="flex flex-col items-center border-b-2 border-primary text-primary pb-3 pt-2" href="#">
+<p class="text-sm font-bold tracking-wide">Pending</p>
+</a>
+<a class="flex flex-col items-center border-b-2 border-transparent text-white/40 pb-3 pt-2" href="#">
+<p class="text-sm font-bold tracking-wide">Approved</p>
+</a>
+<a class="flex flex-col items-center border-b-2 border-transparent text-white/40 pb-3 pt-2" href="#">
+<p class="text-sm font-bold tracking-wide">Flagged</p>
+</a>
+</div>
+</nav>
+<!-- Content -->
+<main class="flex-1 overflow-y-auto pb-8">
+<div class="flex items-center justify-between px-4 pt-6 pb-2">
+<h3 class="text-lg font-bold">Recent Items</h3>
+<span class="text-xs text-white/40 font-medium">3 items found</span>
+</div>
+<!-- Audit Card 1 -->
+<div class="px-4 py-3">
+<div class="flex flex-col rounded-xl bg-white/5 border border-white/10 overflow-hidden">
+<div class="p-4 border-b border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">person</span>
+</div>
+<div>
+<p class="text-sm font-bold">Dimitris P.</p>
+<p class="text-[10px] text-white/40 uppercase font-semibold">14m ago • Rack B-12-04</p>
+</div>
+</div>
+<span class="bg-red-500/20 text-red-500 text-[10px] px-2 py-1 rounded font-bold uppercase tracking-tighter">Stock Discrepancy</span>
+</div>
+<div class="p-4 space-y-4">
+<div class="flex flex-col gap-3 relative">
+<!-- Original Item -->
+<div class="flex items-center gap-3 bg-red-500/10 p-3 rounded-lg border border-red-500/20">
+<span class="material-symbols-outlined text-red-500">cancel</span>
+<div class="flex-1">
+<p class="text-white/50 text-[10px] uppercase font-bold">Original Item</p>
+<p class="text-sm font-bold text-red-400">M11000 Profile (Red)</p>
+</div>
+</div>
+<!-- Arrow Indicator -->
+<div class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10 bg-background-dark p-1 rounded-full border border-white/10">
+<span class="material-symbols-outlined text-primary text-base">south</span>
+</div>
+<!-- Substituted Item -->
+<div class="flex items-center gap-3 bg-green-500/10 p-3 rounded-lg border border-green-500/20">
+<span class="material-symbols-outlined text-green-500">check_circle</span>
+<div class="flex-1">
+<p class="text-white/50 text-[10px] uppercase font-bold">Substituted Item</p>
+<p class="text-sm font-bold text-green-400">M11500 Profile (Green)</p>
+</div>
+</div>
+</div>
+<div class="flex gap-2 pt-2">
+<button class="flex-1 h-10 bg-primary text-background-dark text-sm font-bold rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-base">verified</span>
+                                Approve
+                            </button>
+<button class="flex-1 h-10 bg-white/5 border border-white/20 text-white text-sm font-bold rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-base">flag</span>
+                                Flag
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Audit Card 2 -->
+<div class="px-4 py-3">
+<div class="flex flex-col rounded-xl bg-white/5 border border-white/10 overflow-hidden">
+<div class="p-4 border-b border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">person</span>
+</div>
+<div>
+<p class="text-sm font-bold">Elena K.</p>
+<p class="text-[10px] text-white/40 uppercase font-semibold">42m ago • Rack A-04-12</p>
+</div>
+</div>
+<span class="bg-primary/20 text-primary text-[10px] px-2 py-1 rounded font-bold uppercase tracking-tighter">High Impact</span>
+</div>
+<div class="p-4 space-y-4">
+<div class="flex flex-col gap-3 relative">
+<div class="flex items-center gap-3 bg-red-500/10 p-3 rounded-lg border border-red-500/20">
+<span class="material-symbols-outlined text-red-500">cancel</span>
+<div class="flex-1">
+<p class="text-white/50 text-[10px] uppercase font-bold">Original Item</p>
+<p class="text-sm font-bold text-red-400">P110 Corner Joint (20mm)</p>
+</div>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10 bg-background-dark p-1 rounded-full border border-white/10">
+<span class="material-symbols-outlined text-primary text-base">south</span>
+</div>
+<div class="flex items-center gap-3 bg-green-500/10 p-3 rounded-lg border border-green-500/20">
+<span class="material-symbols-outlined text-green-500">check_circle</span>
+<div class="flex-1">
+<p class="text-white/50 text-[10px] uppercase font-bold">Substituted Item</p>
+<p class="text-sm font-bold text-green-400">P112 Heavy Joint (22mm)</p>
+</div>
+</div>
+</div>
+<div class="p-3 bg-white/5 rounded-lg">
+<p class="text-[10px] text-white/40 uppercase font-bold mb-1">Reason for swap</p>
+<p class="text-xs text-white/80 leading-relaxed italic">"Damaged packaging found on the shelf, item unusable for export order."</p>
+</div>
+<div class="flex gap-2 pt-2">
+<button class="flex-1 h-10 bg-primary text-background-dark text-sm font-bold rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-base">verified</span>
+                                Approve
+                            </button>
+<button class="flex-1 h-10 bg-white/5 border border-white/20 text-white text-sm font-bold rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-base">flag</span>
+                                Flag
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Spacer for iOS safe area -->
+<div class="h-20"></div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full max-w-[480px] bg-background-dark/90 backdrop-blur-xl border-t border-white/10 px-8 py-3 flex items-center justify-between z-50">
+<div class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="text-[10px] font-bold">Audit</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-bold">Stock</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Admin</span>
+</div>
+</nav>
+</div>
+</body></html>

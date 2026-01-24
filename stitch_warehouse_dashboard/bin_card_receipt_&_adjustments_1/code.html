@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bin Card Receipt &amp; Adjustments</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FBBF24", // Gold/Amber-400
+              "background-light": "#F3F4F6",
+              "background-dark": "#0F172A", // Slate-900
+              "card-dark": "#1E293B", // Slate-800
+              "accent-dark": "#334155", // Slate-700
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "12px",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-status-bar {
+            height: env(safe-area-inset-top, 20px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen pb-10">
+<header class="bg-slate-900 dark:bg-slate-950 p-6 pt-12 rounded-b-[32px] shadow-lg">
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-primary p-2 rounded-lg">
+<span class="material-icons-outlined text-slate-900 text-2xl">assignment</span>
+</div>
+<h1 class="text-xl font-bold text-white leading-tight">
+                Bin Card Receipt &amp;<br/>Adjustments
+            </h1>
+</div>
+<nav class="flex gap-2">
+<button class="flex-1 bg-accent-dark hover:bg-slate-600 transition-colors p-3 rounded-xl flex items-center justify-center">
+<span class="material-icons-outlined text-white text-xl">shopping_cart</span>
+</button>
+<button class="flex-1 bg-accent-dark hover:bg-slate-600 transition-colors p-3 rounded-xl flex items-center justify-center border-b-2 border-primary">
+<span class="material-icons-outlined text-primary text-xl">warehouse</span>
+</button>
+<button class="flex-1 bg-accent-dark hover:bg-slate-600 transition-colors p-3 rounded-xl flex items-center justify-center">
+<span class="material-icons-outlined text-white text-xl">settings</span>
+</button>
+<button class="flex-1 bg-accent-dark hover:bg-slate-600 transition-colors p-3 rounded-xl flex items-center justify-center">
+<span class="material-icons-outlined text-white text-xl">home</span>
+</button>
+</nav>
+</header>
+<main class="p-4 space-y-6">
+<section class="bg-white dark:bg-card-dark rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-5 flex justify-between items-center border-b border-slate-100 dark:border-slate-700">
+<div class="flex items-center gap-2">
+<span class="material-icons-outlined text-primary">sync_alt</span>
+<h2 class="text-lg font-bold">Live Issue Movements</h2>
+</div>
+<button class="flex items-center gap-2 bg-slate-100 dark:bg-accent-dark px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+<span class="material-icons-outlined text-sm">refresh</span>
+                    Refresh
+                </button>
+</div>
+<div class="overflow-x-auto p-4">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-100 dark:border-slate-800">
+<th class="pb-3 px-2">Pick List #</th>
+<th class="pb-3 px-2">Item Code</th>
+<th class="pb-3 px-2">Customer</th>
+<th class="pb-3 px-2 text-right">Qty</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr>
+<td class="py-4 px-2 font-medium">PL2001</td>
+<td class="py-4 px-2 text-xs font-mono break-all max-w-[120px]">PR-019192ABX-0001ABX-00010011</td>
+<td class="py-4 px-2">REEM</td>
+<td class="py-4 px-2 text-right font-bold text-primary">25</td>
+</tr>
+<tr>
+<td class="py-4 px-2 font-medium">PL2000</td>
+<td class="py-4 px-2 text-xs font-mono break-all max-w-[120px]">PR-018853ABX-0001ABX-00010011</td>
+<td class="py-4 px-2">TROJAN</td>
+<td class="py-4 px-2 text-right font-bold text-primary">10</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-slate-50 dark:bg-slate-900/50">
+<td class="p-3 text-right font-bold" colspan="3">Total:</td>
+<td class="p-3 text-right font-bold text-primary">35</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</section>
+<section class="bg-white dark:bg-card-dark rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-icons-outlined text-primary">inventory_2</span>
+<h2 class="text-lg font-bold">Bin Area - Item Selection</h2>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1.5 ml-1">Search Item</label>
+<div class="relative">
+<span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all" placeholder="Search by code or name..." type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1.5 ml-1">Category</label>
+<div class="relative">
+<select class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary dark:text-white appearance-none transition-all">
+<option>All Items</option>
+<option>Profiles</option>
+<option>Accessories</option>
+<option>Fittings</option>
+</select>
+<span class="material-icons-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl flex items-center justify-center gap-2 border border-dashed border-slate-300 dark:border-slate-600">
+<span class="material-icons-outlined text-slate-400">reorder</span>
+<span class="text-xs font-mono text-slate-500">READY TO SCAN</span>
+</div>
+<div class="pt-6 pb-2">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs uppercase tracking-wider">
+<thead>
+<tr class="text-slate-400 border-b border-slate-100 dark:border-slate-800">
+<th class="pb-2">Code</th>
+<th class="pb-2">Description</th>
+<th class="pb-2">Type</th>
+<th class="pb-2 text-right">Action</th>
+</tr>
+</thead>
+</table>
+</div>
+<div class="flex flex-col items-center justify-center py-12 text-center">
+<div class="bg-slate-50 dark:bg-slate-900 p-4 rounded-full mb-4">
+<span class="material-icons-outlined text-slate-300 dark:text-slate-600 text-5xl">inventory</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 max-w-[200px]">
+                            Bin area is empty. Search and add items above.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-white dark:bg-card-dark rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
+<div class="flex items-center gap-2 mb-10">
+<span class="material-icons-outlined text-primary">inventory</span>
+<h2 class="text-lg font-bold">Receipt &amp; Adjustment</h2>
+</div>
+<div class="flex flex-col items-center justify-center py-12 text-center opacity-60">
+<span class="material-icons-outlined text-6xl text-slate-300 dark:text-slate-600 mb-6">touch_app</span>
+<h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-2">No item selected</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 max-w-[240px]">
+                    Select an item from the Bin Area above to start receipt or adjustment
+                </p>
+</div>
+</section>
+</main>
+<div class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 px-6 py-2 flex justify-around items-center safe-area-bottom z-50">
+<button class="flex flex-col items-center p-2 text-primary">
+<span class="material-icons-outlined">dashboard</span>
+<span class="text-[10px] mt-1 font-medium">Overview</span>
+</button>
+<button class="flex flex-col items-center p-2 text-slate-400">
+<span class="material-icons-outlined">qr_code_scanner</span>
+<span class="text-[10px] mt-1 font-medium">Scan</span>
+</button>
+<button class="flex flex-col items-center p-2 text-slate-400">
+<span class="material-icons-outlined">list_alt</span>
+<span class="text-[10px] mt-1 font-medium">History</span>
+</button>
+<button class="flex flex-col items-center p-2 text-slate-400">
+<span class="material-icons-outlined">person</span>
+<span class="text-[10px] mt-1 font-medium">Profile</span>
+</button>
+</div>
+
+</body></html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manage Staff - Alumil Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Material+Icons+Round&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FBBF24",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#0A0A0A",
+                        "card-dark": "#161616",
+                        "border-dark": "#262626"
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Inter', sans-serif;
+                -webkit-tap-highlight-color: transparent;
+                @apply bg-background-dark text-slate-100;
+            }
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .staff-card {
+            @apply bg-card-dark border border-border-dark rounded-2xl p-4 transition-all active:scale-[0.98];
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<div class="h-12 w-full"></div>
+<header class="px-6 py-4 flex flex-col gap-4 sticky top-0 z-40 bg-background-dark/80 ios-blur border-b border-border-dark">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="text-2xl font-bold tracking-tight">Manage Staff</h1>
+<p class="text-xs text-slate-400 uppercase tracking-widest font-semibold mt-1">12 Total Members</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+<span class="material-icons-round text-primary">filter_list</span>
+</button>
+</div>
+<div class="relative">
+<span class="material-icons-round absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xl">search</span>
+<input class="w-full bg-border-dark/50 border-none rounded-xl py-3 pl-11 pr-4 text-sm focus:ring-1 focus:ring-primary/50 placeholder:text-slate-600 transition-all" placeholder="Search by name or employee ID..." type="text"/>
+</div>
+</header>
+<main class="px-4 mt-6 space-y-4 max-w-lg mx-auto">
+<div class="staff-card flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<div class="relative">
+<img alt="Staff" class="w-14 h-14 rounded-full bg-slate-800 border-2 border-border-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPU8npI1sVVYSD0FrOkHxxOgGEx6coEcJ4cMHol9mU6DeWlf1XqtsFOjpKyRZOypL27JxXTjShh081XBSFi9gRao9viCxfbz99QfyN9BDcmoQbHynJpkw2lsBSxnnANzi4-9f7tSPskDRjeldN684tMpMZ1-AYwhYDg4n8XDy6z5yeb52af1beo8bbTCOLtClSSlYDrHI2_nlkP1W-ng6TmcaHxdeC-KCOQO3mu_9R_cVSS9Y9QBxXOJDmfnK6fM0zQSxgkBevJV38"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-card-dark rounded-full"></div>
+</div>
+<div>
+<h3 class="font-bold text-slate-100">Nikolaos Pappas</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-bold uppercase tracking-wider">Picker</span>
+<span class="text-xs text-slate-500">ID: #8821</span>
+</div>
+</div>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800/50 text-slate-400">
+<span class="material-icons-round">edit</span>
+</button>
+</div>
+<div class="staff-card flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<div class="relative">
+<img alt="Staff" class="w-14 h-14 rounded-full bg-slate-800 border-2 border-border-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP0Ggb9bIZ6U9YNj8ADNqZbZzhXTaX61qUWVVq1kizJNWb6GqTxARQp4tCCAhczmkQ8G5ePcQW6kzS4cjOjcJepdmFduNLnU-X-rPA-hHUVuG0tzi793s_YYeAa3VJepo6yUWNC4i9QZUYDI8BSn--Zp0yj6FtPV3acUhF3q6xd2SLRZSuzhp62NSFYaDlynBQfzx3Q06K_qWxKNGTXAAFneN5xHgd9sBevIbNSwXKmTi7TqvlDzSHq6YJYpay8EEOHxgKRtx342hx"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-card-dark rounded-full"></div>
+</div>
+<div>
+<h3 class="font-bold text-slate-100">Eleni Kostas</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-bold uppercase tracking-wider">Admin</span>
+<span class="text-xs text-slate-500">ID: #1024</span>
+</div>
+</div>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800/50 text-slate-400">
+<span class="material-icons-round">edit</span>
+</button>
+</div>
+<div class="staff-card flex items-center justify-between opacity-80">
+<div class="flex items-center space-x-4">
+<div class="relative grayscale">
+<img alt="Staff" class="w-14 h-14 rounded-full bg-slate-800 border-2 border-border-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYroDHrEgtZA-H_rdsxceCjJZQCJKcV9P64ywlccj1L_cMqAsZgO1FCzYGMJOb1zc8ycp9PBJ0gZNna2nNjlNxnypuGW8GBmmlLD649-WDuhHlx-aky_3uM45y3L8_aOX74t15SQ_NHL6aBVswvxIUK7yNrpAcw_sjsHhj3cZUM7hXXvrvF6k3NcuNxCTw5RyfbCpBpnSqctqhBb2QtG4TC8h6enIxGHaz-QS_uVfpIe5VO0D_IZrhgs2LLV2FlWLN3cCbYOUohLSE"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-slate-600 border-2 border-card-dark rounded-full"></div>
+</div>
+<div>
+<h3 class="font-bold text-slate-100">Dimitris Rousis</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 font-bold uppercase tracking-wider">Packer</span>
+<span class="text-xs text-slate-500">Offline</span>
+</div>
+</div>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800/50 text-slate-400">
+<span class="material-icons-round">edit</span>
+</button>
+</div>
+<div class="staff-card flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<div class="relative">
+<img alt="Staff" class="w-14 h-14 rounded-full bg-slate-800 border-2 border-border-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANM04clgcf7G5Afy2oyDK5ZDYVTdZpwYWPrvhH7B62qTXmY7Ph8E6w_w4cjBRUP4ov3eXim9-hiIfQUiy7gT_0KOleyNlrm7fI5FyVv9kfLG8GHFQ7CcO4plbD2oJVrCjL7u9mWi5W44rQRWHdhBLgtYTPANDLGx0HDA7bFczltDlv4RCqbJrI8950L0RiakoRg9_4MNZvfaWqIlokg6tgfRP4-rvyRyLaeJArh7Wf7K1jnqznKd0r15R6kt_nz0Sm83HvIEjC1CSb"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-card-dark rounded-full"></div>
+</div>
+<div>
+<h3 class="font-bold text-slate-100">Sofia Marinou</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-bold uppercase tracking-wider">Picker</span>
+<span class="text-xs text-slate-500">ID: #9220</span>
+</div>
+</div>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800/50 text-slate-400">
+<span class="material-icons-round">edit</span>
+</button>
+</div>
+<div class="staff-card flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<div class="relative">
+<img alt="Staff" class="w-14 h-14 rounded-full bg-slate-800 border-2 border-border-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO68zGUhR5UlCeZC26IlsFxx446eno4T7tA9xk-6dfckp4J9RZGDzwmhdSTfE0OnnfX6HWZ3owBliL4lQAugWo53l8UV6FphzMEGnla069rf0T2V2nuLWb1uWDmJ8--aM7ufI9h7P5SjDENMMPH1Nz5q0j6SUXPeRm-ZTP4KmV0ofAUSvaB3fa6DQhfBpgeTVzKEXgcsegJo15Suk5iYhdOtm7CWr4TkoCq3ZjGjJf8FxcrnLuB7CtDkDVW2jMRxQ5Vewte6dfXkdl"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-card-dark rounded-full"></div>
+</div>
+<div>
+<h3 class="font-bold text-slate-100">Andreas Voul</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 font-bold uppercase tracking-wider">Packer</span>
+<span class="text-xs text-slate-500">ID: #7712</span>
+</div>
+</div>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800/50 text-slate-400">
+<span class="material-icons-round">edit</span>
+</button>
+</div>
+</main>
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-black rounded-full shadow-lg shadow-primary/20 flex items-center justify-center z-50 active:scale-90 transition-transform">
+<span class="material-icons-round text-3xl">add</span>
+</button>
+<nav class="fixed bottom-0 inset-x-0 bg-card-dark/90 ios-blur border-t border-border-dark px-6 pb-8 pt-3 z-50">
+<div class="max-w-md mx-auto flex items-center justify-between">
+<a class="flex flex-col items-center space-y-1 text-slate-500" href="#">
+<span class="material-icons-round">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-slate-500" href="#">
+<span class="material-icons-round">qr_code_scanner</span>
+<span class="text-[10px] font-medium">Scan</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-slate-500" href="#">
+<span class="material-icons-round">layers</span>
+<span class="text-[10px] font-medium">Rack</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-slate-500" href="#">
+<span class="material-icons-round">search</span>
+<span class="text-[10px] font-medium">Search</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-primary" href="#">
+<div class="relative">
+<span class="material-icons-round">admin_panel_settings</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full border-2 border-card-dark"></span>
+</div>
+<span class="text-[10px] font-bold">Admin</span>
+</a>
+</div>
+</nav>
+
+</body></html>

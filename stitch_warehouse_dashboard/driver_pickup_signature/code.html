@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driver Pickup Signature</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#181611",
+                        "surface-dark": "#27241b",
+                        "border-dark": "#544e3b"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .signature-pad {
+            background-image: linear-gradient(to right, #f0f0f0 1px, transparent 1px), linear-gradient(to bottom, #f0f0f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-border-dark flex items-center p-4 justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white cursor-pointer">arrow_back</span>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight">Driver Pickup Signature</h2>
+</div>
+<div class="text-primary">
+<span class="material-symbols-outlined">info</span>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<!-- Section: Shipment Info -->
+<section class="mt-2">
+<h3 class="text-white text-lg font-bold px-4 pt-6 pb-2">Shipment Ready for Departure</h3>
+<div class="px-4">
+<div class="bg-surface-dark rounded-xl p-4 border border-border-dark">
+<div class="flex justify-between items-center py-2 border-b border-border-dark/50">
+<p class="text-[#bab29c] text-sm font-medium">PI Reference</p>
+<p class="text-white text-sm font-bold tracking-wider">PI-88293</p>
+</div>
+<div class="flex justify-between items-center py-2">
+<p class="text-[#bab29c] text-sm font-medium">DN Number</p>
+<p class="text-white text-sm font-bold tracking-wider">DN-44021</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Driver Details -->
+<section class="mt-4">
+<h3 class="text-white text-lg font-bold px-4 pt-4 pb-2">Driver Details</h3>
+<div class="space-y-1 px-4">
+<div class="flex flex-col py-3">
+<label class="text-white text-sm font-medium pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-primary">person</span>
+                        Driver Name
+                    </label>
+<input class="w-full rounded-lg text-white border border-border-dark bg-surface-dark focus:border-primary focus:ring-1 focus:ring-primary h-12 placeholder:text-[#bab29c] px-4 text-base font-normal" placeholder="Enter full name" type="text" value="Johnathan Miller"/>
+</div>
+<div class="flex flex-col py-3">
+<label class="text-white text-sm font-medium pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-primary">local_shipping</span>
+                        Truck License Plate
+                    </label>
+<input class="w-full rounded-lg text-white border border-border-dark bg-surface-dark focus:border-primary focus:ring-1 focus:ring-primary h-12 placeholder:text-[#bab29c] px-4 text-base font-normal" placeholder="e.g. ABC-1234" type="text"/>
+</div>
+<div class="flex flex-col py-3">
+<label class="text-white text-sm font-medium pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-primary">corporate_fare</span>
+                        Transport Company
+                    </label>
+<input class="w-full rounded-lg text-white border border-border-dark bg-surface-dark focus:border-primary focus:ring-1 focus:ring-primary h-12 placeholder:text-[#bab29c] px-4 text-base font-normal" placeholder="Company Name" type="text"/>
+</div>
+</div>
+</section>
+<!-- Section: Signature Pad -->
+<section class="mt-4 px-4">
+<div class="flex justify-between items-end pb-2">
+<h3 class="text-white text-lg font-bold">Driver's Signature</h3>
+<button class="text-primary text-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">history_edu</span>
+                    Clear Pad
+                </button>
+</div>
+<div class="relative w-full h-48 bg-white rounded-xl border-2 border-border-dark overflow-hidden signature-pad">
+<!-- Placeholder for signature stroke -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
+<p class="text-slate-400 font-medium italic">Sign here</p>
+</div>
+<div class="absolute bottom-4 right-4 text-slate-300">
+<span class="material-symbols-outlined">edit</span>
+</div>
+</div>
+</section>
+<!-- Action Buttons -->
+<div class="px-4 mt-8 space-y-3">
+<button class="w-full bg-primary hover:bg-yellow-500 text-background-dark font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined">check_circle</span>
+                Confirm Pickup
+            </button>
+<button class="w-full bg-transparent border border-border-dark text-[#bab29c] font-semibold py-3 rounded-xl hover:bg-surface-dark transition-colors">
+                Cancel
+            </button>
+</div>
+</main>
+<!-- iOS Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-background-dark/95 backdrop-blur-md border-t border-border-dark px-6 pb-6 pt-3 flex justify-between items-center z-50">
+<div class="flex flex-col items-center gap-1 text-[#bab29c]">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-[#bab29c]">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium">Inventory</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">local_shipping</span>
+<span class="text-[10px] font-bold">Shipments</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-[#bab29c]">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-medium">Reports</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-[#bab29c]">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</div>
+</nav>
+</body></html>

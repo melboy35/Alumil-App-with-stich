@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Issue to Packing - Active List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#F5B82E", // Alumil Gold
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#0F172A",
+                        "card-dark": "#1E293B",
+                        "input-dark": "#334155",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Inter', sans-serif;
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .dark ::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1E293B;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<header class="sticky top-0 z-50 bg-slate-900 border-b border-slate-800 px-4 pt-4 pb-4">
+<div class="flex items-center gap-3 mb-4">
+<div class="bg-primary p-2 rounded-lg text-slate-900">
+<span class="material-symbols-outlined block">shopping_cart</span>
+</div>
+<h1 class="text-xl font-bold text-white uppercase tracking-tight">Issue to Packing</h1>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+<button class="bg-primary text-slate-900 p-2.5 rounded-xl flex-shrink-0 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined block">trending_flat</span>
+</button>
+<button class="bg-slate-800 text-slate-400 p-2.5 rounded-xl flex-shrink-0">
+<span class="material-symbols-outlined block">assignment</span>
+</button>
+<button class="bg-slate-800 text-slate-400 p-2.5 rounded-xl flex-shrink-0">
+<span class="material-symbols-outlined block">warehouse</span>
+</button>
+<button class="bg-slate-800 text-slate-400 p-2.5 rounded-xl flex-shrink-0">
+<span class="material-symbols-outlined block">settings</span>
+</button>
+<button class="bg-slate-800 text-slate-400 p-2.5 rounded-xl flex-shrink-0">
+<span class="material-symbols-outlined block">home</span>
+</button>
+</div>
+</header>
+<main class="p-4 space-y-4 max-w-md mx-auto">
+<section class="bg-white dark:bg-card-dark rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">assignment_ind</span>
+<h2 class="text-lg font-semibold tracking-tight">Pick List Information</h2>
+</div>
+<div class="space-y-5">
+<div>
+<label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">
+                        Customer PI Reference <span class="text-primary">*</span>
+</label>
+<input class="w-full bg-slate-50 dark:bg-input-dark border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Enter PI reference" type="text" value="PI-2024-9982"/>
+</div>
+<div class="relative">
+<label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">
+                        Pick List Number <span class="text-primary">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-input-dark border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Search pick list..." type="text" value="PKL-4402"/>
+</div>
+<div class="absolute z-10 w-full mt-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden">
+<div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-700/50 cursor-pointer border-b border-slate-100 dark:border-slate-700">
+<div class="text-sm font-semibold">PKL-4402</div>
+<div class="text-[10px] text-slate-500">PI-2024-9982 • Ready to Pack</div>
+</div>
+<div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-700/50 cursor-pointer">
+<div class="text-sm font-semibold">PKL-4405</div>
+<div class="text-[10px] text-slate-500">PI-2024-9985 • In Progress</div>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<label class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">
+                        Packing Location <span class="text-primary">*</span>
+</label>
+<select class="w-full bg-slate-50 dark:bg-input-dark border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none appearance-none transition-all">
+<option selected="" value="loc1">Zone A - Main Warehouse</option>
+<option value="loc2">Zone B - Accessories</option>
+<option value="loc3">Zone C - Profiles</option>
+</select>
+</div>
+<button class="w-full bg-primary hover:bg-amber-500 text-slate-900 font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-[0.98] shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined font-bold">check_circle</span>
+                    Activate Pick List
+                </button>
+</div>
+</section>
+<section class="bg-white dark:bg-card-dark rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">warehouse</span>
+<h2 class="text-lg font-semibold tracking-tight">Bin Area</h2>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-green-500/10 text-green-500 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Active: PKL-4402</span>
+</div>
+</div>
+<div class="relative mb-4">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-slate-50 dark:bg-input-dark border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Search Items (Code or Name)" type="text"/>
+</div>
+<div class="flex items-center justify-between px-1 mb-4">
+<button class="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-red-500 transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-lg">delete_sweep</span>
+                    Clear Bin
+                </button>
+<span class="text-xs text-slate-400">4 Items Found</span>
+</div>
+<div class="border border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden">
+<div class="grid grid-cols-5 gap-2 p-3 bg-slate-50 dark:bg-slate-800/50 text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-700">
+<div class="col-span-1">Pick #</div>
+<div class="col-span-1">Code</div>
+<div class="col-span-1 text-center">Len</div>
+<div class="col-span-1 text-center">Alloy</div>
+<div class="col-span-1 text-right">Status</div>
+</div>
+<div class="divide-y divide-slate-100 dark:divide-slate-700">
+<div class="grid grid-cols-5 gap-2 p-3 text-xs font-medium bg-white dark:bg-transparent">
+<div class="col-span-1 text-slate-400">1021</div>
+<div class="col-span-1 text-primary">S77011</div>
+<div class="col-span-1 text-center">6000</div>
+<div class="col-span-1 text-center">6060</div>
+<div class="col-span-1 text-right">
+<span class="text-[10px] bg-blue-500/10 text-blue-500 px-1.5 py-0.5 rounded">In Stock</span>
+</div>
+</div>
+<div class="grid grid-cols-5 gap-2 p-3 text-xs font-medium bg-white dark:bg-transparent">
+<div class="col-span-1 text-slate-400">1022</div>
+<div class="col-span-1 text-primary">M11000</div>
+<div class="col-span-1 text-center">5800</div>
+<div class="col-span-1 text-center">6063</div>
+<div class="col-span-1 text-right">
+<span class="text-[10px] bg-blue-500/10 text-blue-500 px-1.5 py-0.5 rounded">In Stock</span>
+</div>
+</div>
+<div class="grid grid-cols-5 gap-2 p-3 text-xs font-medium bg-white dark:bg-transparent">
+<div class="col-span-1 text-slate-400">1023</div>
+<div class="col-span-1 text-primary">S67055</div>
+<div class="col-span-1 text-center">6000</div>
+<div class="col-span-1 text-center">6060</div>
+<div class="col-span-1 text-right">
+<span class="text-[10px] bg-blue-500/10 text-blue-500 px-1.5 py-0.5 rounded">In Stock</span>
+</div>
+</div>
+<div class="grid grid-cols-5 gap-2 p-3 text-xs font-medium bg-white dark:bg-transparent">
+<div class="col-span-1 text-slate-400">1024</div>
+<div class="col-span-1 text-primary">P10022</div>
+<div class="col-span-1 text-center">--</div>
+<div class="col-span-1 text-center">--</div>
+<div class="col-span-1 text-right">
+<span class="text-[10px] bg-blue-500/10 text-blue-500 px-1.5 py-0.5 rounded">In Stock</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<div class="h-12"></div>
+
+</body></html>

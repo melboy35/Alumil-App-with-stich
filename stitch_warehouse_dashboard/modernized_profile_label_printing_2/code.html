@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Label Print Preview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#F59E0B", // Alumil Gold
+                        "background-dark": "#0A0A0A",
+                        "card-dark": "#161616",
+                        "input-dark": "#1E1E1E",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                        mono: ["Courier Prime", "monospace"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 100dvh;
+        }
+        .ios-bottom-nav {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .label-shadow {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .barcode-font {
+            font-family: 'Libre Barcode 39', cursive;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-slate-100 flex flex-col">
+<header class="px-6 pt-12 pb-4 sticky top-0 bg-background-dark/80 backdrop-blur-md z-20 flex justify-between items-center">
+<div class="flex flex-col gap-1">
+<h1 class="text-2xl font-bold tracking-tight">Print Preview</h1>
+<p class="text-sm text-slate-400">Review label details before printing</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-input-dark flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<main class="flex-1 px-6 pb-32 overflow-y-auto flex flex-col items-center justify-start gap-8">
+<div class="w-full max-w-sm mt-4">
+<div class="bg-white text-black rounded-sm p-6 label-shadow aspect-[1.5/1] flex flex-col relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<span class="text-[10px] font-black uppercase tracking-tighter opacity-80">Alumil Systems</span>
+<h2 class="text-2xl font-black leading-none tracking-tight">AL-7600234</h2>
+</div>
+<div class="w-12 h-12 bg-black flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">qr_code_2</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-y-2 mb-4">
+<div>
+<p class="text-[8px] font-bold uppercase text-slate-500">Alloy / Temper</p>
+<p class="text-xs font-bold uppercase">6060 T66</p>
+</div>
+<div>
+<p class="text-[8px] font-bold uppercase text-slate-500">Length</p>
+<p class="text-xs font-bold uppercase">6.01 Meters</p>
+</div>
+<div>
+<p class="text-[8px] font-bold uppercase text-slate-500">Finish</p>
+<p class="text-xs font-bold uppercase">RAL 9005 MATT</p>
+</div>
+<div>
+<p class="text-[8px] font-bold uppercase text-slate-500">Package ID</p>
+<p class="text-xs font-bold uppercase">PK-992-B</p>
+</div>
+</div>
+<div class="mt-auto border-t border-slate-200 pt-4 flex flex-col items-center">
+<div class="w-full h-10 bg-black mb-1 flex items-center justify-around px-2">
+<div class="flex gap-[1px] items-end h-8 w-full bg-white px-1">
+<div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[2px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[3px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[2px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[4px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[2px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[3px] h-full"></div><div class="bg-black w-[2px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[4px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[2px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[3px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[2px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[4px] h-full"></div><div class="bg-black w-[1px] h-full"></div><div class="bg-black w-[2px] h-full"></div>
+</div>
+</div>
+<div class="flex justify-between w-full">
+<span class="text-[7px] font-mono font-bold">*AL7600234*</span>
+<span class="text-[7px] font-mono font-bold tracking-tighter">2023-11-24 14:32</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-[0.03] pointer-events-none">
+<span class="material-symbols-outlined text-[120px]">precision_manufacturing</span>
+</div>
+</div>
+<p class="text-center text-slate-500 text-xs mt-4 italic">Standard Label Size: 100 x 50 mm</p>
+</div>
+<div class="w-full space-y-8">
+<div class="bg-card-dark rounded-3xl p-6 border border-white/5 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-bold text-lg">Number of Copies</h3>
+<p class="text-slate-500 text-xs uppercase tracking-widest font-semibold">Quantity to print</p>
+</div>
+<div class="flex items-center gap-4 bg-input-dark rounded-2xl p-2 border border-white/5">
+<button class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="text-xl font-bold w-8 text-center">12</span>
+<button class="w-10 h-10 rounded-xl bg-primary text-black flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined font-bold">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-black font-black py-5 rounded-2xl flex items-center justify-center gap-3 shadow-2xl shadow-primary/20 active:scale-[0.98] transition-all uppercase tracking-widest text-sm">
+<span class="material-symbols-outlined font-bold">print</span>
+<span>Confirm &amp; Print</span>
+</button>
+<button class="w-full bg-white/5 text-slate-400 font-bold py-4 rounded-2xl flex items-center justify-center gap-2 active:scale-[0.98] transition-all text-sm">
+<span class="material-symbols-outlined">settings</span>
+<span>Printer Settings</span>
+</button>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-background-dark/90 backdrop-blur-xl border-t border-white/5 z-50 ios-bottom-nav">
+<div class="max-w-md mx-auto flex justify-around items-center h-16 px-4">
+<button class="flex flex-col items-center gap-1 text-slate-500 group">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Menu</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary group">
+<span class="material-symbols-outlined">print</span>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Print</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 group">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Scan</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 group">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">History</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 group">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Profile</span>
+</button>
+</div>
+</nav>
+<div class="fixed top-12 right-6 z-50 flex items-center gap-2 bg-green-500/10 border border-green-500/20 px-3 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+<span class="text-[10px] font-bold text-green-500 uppercase tracking-tighter">Printer Online</span>
+</div>
+
+</body></html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Inventory Search - Alumil</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FFB800",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#0B0C0E",
+                        "card-dark": "#16181D",
+                        "border-dark": "#2D3139",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }.results-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .results-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .results-container::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<div class="h-12 w-full"></div>
+<header class="px-5 py-4 flex items-center justify-between sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 ios-blur">
+<div class="flex flex-col">
+<span class="text-xs font-semibold uppercase tracking-widest text-primary">Warehouse</span>
+<h1 class="text-xl font-bold">Inventory Search</h1>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full bg-slate-200 dark:bg-card-dark text-slate-600 dark:text-slate-400">
+<span class="material-icons-round text-[20px]">notifications</span>
+</button>
+<button class="p-2 rounded-full bg-slate-200 dark:bg-card-dark text-slate-600 dark:text-slate-400">
+<span class="material-icons-round text-[20px]">settings</span>
+</button>
+</div>
+</header>
+<main class="flex-1 px-5 pb-32 space-y-6">
+<section class="space-y-4">
+<div class="relative group">
+<span class="material-icons-round absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-white dark:bg-card-dark border-none rounded-2xl shadow-sm ring-1 ring-slate-200 dark:ring-border-dark focus:ring-2 focus:ring-primary transition-all text-base outline-none" placeholder="Search by profile code or name..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+<button class="px-5 py-2 rounded-full bg-primary text-black font-semibold text-sm whitespace-nowrap shadow-lg shadow-primary/20">
+                    All Items
+                </button>
+<button class="px-5 py-2 rounded-full bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark text-sm font-medium whitespace-nowrap">
+                    Profiles
+                </button>
+<button class="px-5 py-2 rounded-full bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark text-sm font-medium whitespace-nowrap">
+                    Accessories
+                </button>
+<button class="px-5 py-2 rounded-full bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark text-sm font-medium whitespace-nowrap">
+                    Mill Finish
+                </button>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-between px-4 py-3 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded-xl text-sm">
+<span class="text-slate-500 dark:text-slate-400">System</span>
+<span class="material-icons-round text-[18px]">expand_more</span>
+</button>
+<button class="flex items-center justify-between px-4 py-3 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded-xl text-sm">
+<span class="text-slate-500 dark:text-slate-400">Length</span>
+<span class="material-icons-round text-[18px]">expand_more</span>
+</button>
+</div>
+</section>
+<div class="flex gap-3">
+<button class="flex-1 flex items-center justify-center gap-2 py-3 border border-slate-200 dark:border-border-dark rounded-xl font-semibold text-sm hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<span class="material-icons-round text-[18px]">description</span>
+                Export CSV
+            </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-3 bg-primary text-black rounded-xl font-bold text-sm hover:brightness-110 transition-all shadow-lg shadow-primary/10">
+<span class="material-icons-round text-[18px]">picture_as_pdf</span>
+                Export PDF
+            </button>
+</div>
+<section class="space-y-4">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-lg font-bold">Search Results</h2>
+<span class="text-sm text-slate-500 dark:text-slate-400">12 items found</span>
+</div>
+<div class="space-y-3">
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded">S-560</span>
+<h3 class="text-base font-bold mt-1">M11000-PROFILE</h3>
+</div>
+<div class="text-right">
+<span class="text-xs text-slate-500 dark:text-slate-400 block">Stock Level</span>
+<span class="text-lg font-bold text-green-500">452 pcs</span>
+</div>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 mb-3 leading-relaxed">
+                        Thermal insulated profile for hinged systems, 6000mm length.
+                    </p>
+<div class="flex gap-4 border-t border-slate-100 dark:border-white/5 pt-3">
+<div class="flex items-center gap-1.5 text-xs text-slate-500">
+<span class="material-icons-round text-[14px]">palette</span>
+<span>RAL 9016</span>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-slate-500">
+<span class="material-icons-round text-[14px]">straighten</span>
+<span>6.0m</span>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-slate-500 ml-auto">
+<span class="material-icons-round text-[14px]">location_on</span>
+<span>A-12-04</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded">S-700</span>
+<h3 class="text-base font-bold mt-1">M700-112-ACCESSORY</h3>
+</div>
+<div class="text-right">
+<span class="text-xs text-slate-500 dark:text-slate-400 block">Stock Level</span>
+<span class="text-lg font-bold text-amber-500">24 pcs</span>
+</div>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 mb-3 leading-relaxed">
+                        Heavy duty roller for lift &amp; slide system, stainless steel.
+                    </p>
+<div class="flex gap-4 border-t border-slate-100 dark:border-white/5 pt-3">
+<div class="flex items-center gap-1.5 text-xs text-slate-500">
+<span class="material-icons-round text-[14px]">category</span>
+<span>Hardware</span>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-slate-500 ml-auto">
+<span class="material-icons-round text-[14px]">location_on</span>
+<span>B-02-11</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark shadow-sm opacity-80">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded">S-350</span>
+<h3 class="text-base font-bold mt-1 text-slate-400">M19800-CURTAIN</h3>
+</div>
+<div class="text-right">
+<span class="text-xs text-slate-500 dark:text-slate-400 block">Stock Level</span>
+<span class="text-lg font-bold text-red-500">0 pcs</span>
+</div>
+</div>
+<p class="text-sm text-slate-400 mb-3 leading-relaxed italic">
+                        Item currently out of stock. Next delivery expected May 12th.
+                    </p>
+<div class="flex gap-4 border-t border-slate-100 dark:border-white/5 pt-3">
+<div class="flex items-center gap-1.5 text-xs text-slate-400">
+<span class="material-icons-round text-[14px]">palette</span>
+<span>Anodized</span>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-slate-400 ml-auto">
+<span class="material-icons-round text-[14px]">info</span>
+<span>Backorder</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-card-dark/90 ios-blur border-t border-slate-200 dark:border-border-dark px-6 pt-3 pb-8 z-50">
+<div class="flex items-center justify-between max-w-lg mx-auto">
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-colors">
+<span class="material-icons-round text-[26px]">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-colors">
+<span class="material-icons-round text-[26px]">qr_code_scanner</span>
+<span class="text-[10px] font-medium">Scan</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary relative">
+<span class="material-icons-round text-[26px]">search</span>
+<span class="text-[10px] font-bold">Search</span>
+<div class="absolute -bottom-2 w-1 h-1 bg-primary rounded-full"></div>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-colors">
+<span class="material-icons-round text-[26px]">inventory_2</span>
+<span class="text-[10px] font-medium">Racks</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-colors">
+<span class="material-icons-round text-[26px]">account_circle</span>
+<span class="text-[10px] font-medium">Admin</span>
+</button>
+</div>
+</nav>
+<div class="fixed bottom-28 right-5 z-40">
+<label class="flex items-center cursor-pointer">
+<div class="relative">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 dark:bg-border-dark peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+<span class="ml-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">Live Data</span>
+</label>
+</div>
+
+</body></html>

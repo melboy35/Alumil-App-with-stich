@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2b90d",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#181611",
+                        "card-dark": "#27241b",
+                        "surface-dark": "#393528",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark/95 backdrop-blur-md border-b border-white/5">
+<div class="flex items-center p-4 justify-between">
+<div class="text-white flex size-10 shrink-0 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[#bab29c] text-[10px] font-bold uppercase tracking-widest">Pick List</span>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight">PL-88029</h2>
+</div>
+<div class="flex w-10 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-10 w-10 bg-transparent text-white transition-colors hover:bg-white/10">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 pb-32">
+<!-- Consolidation Status Section -->
+<div class="p-4">
+<div class="bg-card-dark rounded-xl p-6 flex flex-col items-center border border-white/5 shadow-xl">
+<h4 class="text-[#bab29c] text-xs font-bold leading-normal tracking-widest uppercase mb-4">Consolidation Status</h4>
+<!-- Circular Progress Mockup -->
+<div class="relative flex items-center justify-center mb-6">
+<svg class="w-32 h-32 transform -rotate-90">
+<circle class="text-surface-dark" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="123.9" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-3xl font-bold text-white tracking-tighter">66%</span>
+<span class="text-[10px] text-[#bab29c] font-medium uppercase">Complete</span>
+</div>
+</div>
+<div class="w-full space-y-2">
+<div class="flex justify-between items-end">
+<p class="text-white text-sm font-medium">Receiving Progress</p>
+<p class="text-primary text-sm font-bold">4 / 6 Racks</p>
+</div>
+<div class="w-full bg-surface-dark h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 66%;"></div>
+</div>
+<p class="text-[#bab29c] text-xs font-normal">2 racks remaining to complete the hub merge</p>
+</div>
+</div>
+</div>
+<h3 class="text-white text-lg font-bold px-4 pt-4 pb-2">Arrivals from Racks</h3>
+<!-- Card List -->
+<div class="space-y-4 px-4 pb-6">
+<!-- Verified Rack Card -->
+<div class="flex items-stretch justify-between gap-4 rounded-xl bg-card-dark p-4 border border-white/5 shadow-md">
+<div class="flex flex-[2_2_0px] flex-col justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 text-[10px] font-bold uppercase tracking-wider">Verified</span>
+<span class="text-[#bab29c] text-[10px] font-bold uppercase">10:45 AM</span>
+</div>
+<p class="text-white text-lg font-bold leading-tight">Rack A-1</p>
+<p class="text-[#bab29c] text-sm font-normal">5x Aluminum Profiles (2.4m)</p>
+</div>
+<button class="mt-4 flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-green-600/20 text-green-400 gap-2 text-sm font-bold border border-green-500/30">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Complete</span>
+</button>
+</div>
+<div class="w-24 h-24 bg-center bg-no-repeat bg-cover rounded-lg shrink-0 border border-white/10" data-alt="Aluminum industrial profiles stacked in warehouse" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA6zOnmduxy2KP0bSj2bTjyTlI5UjL-72UNgcHAQdOd0CazVchWj11BRFF0UiYD0CwrKa_jMoKgBDx7rkuSNCLTN7VznS71tIvfCAapC3zOdqICguMppmKVT0wAeMsEoPcTlCF980-i2gegOQZpdjj3K_8AKfUgdx2DyLfHN97tpY_AAYp-PvJbU4T6HYrfGejQKSoPTf4EUoMG-zX_cWsSbehfiMUUk2gaqJ5HFFAgaEgHHK3H5-W3pcVvjOpA9yQHQRQyu0IujkjG");'></div>
+</div>
+<!-- Arrived - Awaiting Verification Card -->
+<div class="flex items-stretch justify-between gap-4 rounded-xl bg-card-dark p-4 border border-primary/30 shadow-[0_0_15px_rgba(242,185,13,0.1)]">
+<div class="flex flex-[2_2_0px] flex-col justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider">In Hub</span>
+<span class="text-[#bab29c] text-[10px] font-bold uppercase">Just Now</span>
+</div>
+<p class="text-white text-lg font-bold leading-tight">Rack B-12</p>
+<p class="text-[#bab29c] text-sm font-normal">2x Corner Joints (HD Series)</p>
+</div>
+<button class="mt-4 flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-primary text-black gap-2 text-sm font-bold transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Verify Items</span>
+</button>
+</div>
+<div class="w-24 h-24 bg-center bg-no-repeat bg-cover rounded-lg shrink-0 border border-white/10" data-alt="Heavy duty corner joints for industrial assembly" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD18mPOlyh3qsb_fJ0w4y_bDj6NqEywOM1pLU797TrhboLGscw-uKHhWxYoK6WmfSQEaMBbUaYV70crcWniaQQNNAi7oB7tFphsRoUP-zHHLDW22q45BOHkQ6u5WvuPqzTHeiV7E5e7cPb5NF-K_sU3eyypaux1Cln1v-z9ch0fHMa9HL7uCGRl-Jn8Uo_ykw_rh0AqQkLNjseEw0-lj-8sBYu7y_QzOJD_FFDc1p11ClFWUydtUZgSb7XLBlY-dci9Kj5DTZl5JpK4");'></div>
+</div>
+<!-- Pending Rack Card -->
+<div class="flex items-stretch justify-between gap-4 rounded-xl bg-card-dark/40 border border-white/5 p-4 opacity-60">
+<div class="flex flex-[2_2_0px] flex-col justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-dark text-[#bab29c] text-[10px] font-bold uppercase tracking-wider">In Transit</span>
+</div>
+<p class="text-white/70 text-lg font-bold leading-tight">Rack C-04</p>
+<p class="text-[#bab29c] text-sm font-normal">10x Fastening Screws (M8)</p>
+</div>
+<div class="mt-4 flex items-center text-[#bab29c] gap-2 text-xs font-medium italic">
+<span class="material-symbols-outlined text-[16px] animate-pulse">local_shipping</span>
+<span>Pending arrival...</span>
+</div>
+</div>
+<div class="w-24 h-24 bg-surface-dark rounded-lg flex items-center justify-center border border-dashed border-white/10">
+<span class="material-symbols-outlined text-white/10 text-3xl">inventory_2</span>
+</div>
+</div>
+<!-- Pending Rack Card 2 -->
+<div class="flex items-stretch justify-between gap-4 rounded-xl bg-card-dark/40 border border-white/5 p-4 opacity-60">
+<div class="flex flex-[2_2_0px] flex-col justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-dark text-[#bab29c] text-[10px] font-bold uppercase tracking-wider">In Transit</span>
+</div>
+<p class="text-white/70 text-lg font-bold leading-tight">Rack D-02</p>
+<p class="text-[#bab29c] text-sm font-normal">1x End Cap (Silver Finish)</p>
+</div>
+<div class="mt-4 flex items-center text-[#bab29c] gap-2 text-xs font-medium italic">
+<span class="material-symbols-outlined text-[16px] animate-pulse">local_shipping</span>
+<span>Pending arrival...</span>
+</div>
+</div>
+<div class="w-24 h-24 bg-surface-dark rounded-lg flex items-center justify-center border border-dashed border-white/10">
+<span class="material-symbols-outlined text-white/10 text-3xl">inventory_2</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 right-0 bg-background-dark/80 backdrop-blur-xl border-t border-white/10 px-4 pt-4 pb-8">
+<div class="max-w-md mx-auto flex flex-col gap-3">
+<div class="flex justify-center">
+<span class="text-[#bab29c] text-[11px] font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">info</span>
+                    Verify all items to enable finalization
+                </span>
+</div>
+<!-- Large Gold Button (Disabled State Style) -->
+<button class="w-full bg-primary/20 text-primary/40 h-14 rounded-xl font-bold text-base flex items-center justify-center gap-3 cursor-not-allowed border border-primary/10">
+<span class="material-symbols-outlined">package_2</span>
+                Finalize Master Package
+            </button>
+</div>
+</footer>
+<!-- Floating Scanner Button -->
+<div class="fixed bottom-28 right-4">
+<button class="w-14 h-14 bg-primary text-black rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl font-bold">barcode_scanner</span>
+</button>
+</div>
+</body></html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rack Issue History Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary: #F5B82E;
+            --background-dark: #0F172A;
+            --card-dark: #1E293B;
+            --input-dark: #334155;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --success: #10B981;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#F5B82E",
+                        "background-dark": "#0F172A",
+                        "card-dark": "#1E293B",
+                        "input-dark": "#334155",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-slate-100 min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 bg-background-dark/80 backdrop-blur-md border-b border-slate-800 px-4 pt-6 pb-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button class="text-slate-400">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</button>
+<h1 class="text-xl font-bold">Rack Issue History</h1>
+</div>
+<button class="text-primary">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</header>
+<main class="flex-1 p-4 space-y-6 max-w-md mx-auto w-full pb-24">
+<section class="bg-card-dark rounded-2xl p-5 border border-slate-800 shadow-xl">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="text-2xl font-bold text-white mb-1">Rack B-12</h2>
+<p class="text-slate-400 text-sm">Zone B • Profile Storage</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="relative flex items-center justify-center w-16 h-16">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-slate-800" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="44" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-sm font-bold text-primary">75%</span>
+</div>
+<span class="text-[10px] uppercase tracking-wider font-bold mt-1 text-primary">Health Score</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800">
+<p class="text-slate-500 text-[11px] uppercase font-bold mb-1">Total Discrepancies</p>
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold text-white">12</span>
+<span class="text-xs text-danger flex items-center font-medium">
+<span class="material-symbols-outlined text-xs">trending_up</span> 2
+                        </span>
+</div>
+</div>
+<div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800">
+<p class="text-slate-500 text-[11px] uppercase font-bold mb-1">Recent Damages</p>
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold text-white">3</span>
+<span class="text-[10px] bg-danger/20 text-danger px-1.5 py-0.5 rounded font-bold uppercase">Critical</span>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4 ml-1">Issue Timeline</h3>
+<div class="space-y-0 relative before:absolute before:left-[19px] before:top-2 before:bottom-0 before:w-px before:bg-slate-800">
+<div class="relative pl-12 pb-8">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-danger/20 border border-danger/30 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-danger text-xl">report_problem</span>
+</div>
+<div class="bg-card-dark rounded-xl p-4 border border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-white">Damaged Profile Reported</h4>
+<p class="text-xs text-slate-400">Oct 24, 2023 • 14:30</p>
+</div>
+<span class="text-[10px] font-bold px-2 py-1 bg-danger/10 text-danger border border-danger/20 rounded-full uppercase">Critical</span>
+</div>
+<div class="flex items-center gap-3 mt-4 pt-4 border-t border-slate-800/50">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-[10px] font-bold text-white">MK</div>
+<span class="text-xs text-slate-300">Marcus K.</span>
+</div>
+<a class="ml-auto text-xs font-bold text-primary flex items-center gap-1" href="#">
+                                View Details <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<div class="relative pl-12 pb-8">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-warning/20 border border-warning/30 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-warning text-xl">difference</span>
+</div>
+<div class="bg-card-dark rounded-xl p-4 border border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-white">Cycle Count Failure</h4>
+<p class="text-xs text-slate-400">Oct 22, 2023 • 09:15</p>
+</div>
+<span class="text-[10px] font-bold px-2 py-1 bg-warning/10 text-warning border border-warning/20 rounded-full uppercase">Minor</span>
+</div>
+<p class="text-xs text-slate-500 mt-2 line-clamp-2">Quantity mismatch: Expected 45 units, found 42. Discrepancy logged for review.</p>
+<div class="flex items-center gap-3 mt-4 pt-4 border-t border-slate-800/50">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-[10px] font-bold text-white">JD</div>
+<span class="text-xs text-slate-300">John D.</span>
+</div>
+<a class="ml-auto text-xs font-bold text-primary flex items-center gap-1" href="#">
+                                View Details <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<div class="relative pl-12 pb-8">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-slate-400 text-xl">swap_horiz</span>
+</div>
+<div class="bg-card-dark rounded-xl p-4 border border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-white">Item Substitution</h4>
+<p class="text-xs text-slate-400">Oct 19, 2023 • 16:45</p>
+</div>
+<span class="text-[10px] font-bold px-2 py-1 bg-slate-700 text-slate-300 rounded-full uppercase">Log</span>
+</div>
+<div class="flex items-center gap-3 mt-4 pt-4 border-t border-slate-800/50">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-[10px] font-bold text-white">SL</div>
+<span class="text-xs text-slate-300">Sarah L.</span>
+</div>
+<a class="ml-auto text-xs font-bold text-primary flex items-center gap-1" href="#">
+                                View Details <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 px-6 py-3 pb-8 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium">Inventory</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-[10px] font-bold">Reports</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-medium">Staff</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Admin</span>
+</button>
+</nav>
+
+</body></html>

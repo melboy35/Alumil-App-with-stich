@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Warehouse Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FFB800",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0A0A0A",
+                        "card-dark": "#161616",
+                        "border-dark": "#262626",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen pb-24">
+<header class="sticky top-0 z-40 bg-background-light/80 dark:bg-background-dark/80 ios-blur px-5 pt-12 pb-4">
+<div class="flex justify-between items-center mb-6">
+<div>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-widest">Inventory Management</p>
+<h1 class="text-2xl font-bold mt-1">Alumil Warehouse</h1>
+</div>
+<div class="flex gap-3">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-card-dark border border-slate-200 dark:border-border-dark">
+<span class="material-icons-round text-xl">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-card-dark border border-slate-200 dark:border-border-dark overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtMNm5xA67YhWmB-PrTN7xxVMydigAVMuV3tTERyvOr06VjDmOrg9eFXIZFbOUYhA904LjaayftTf0Zs0NZKoIbS5hfjDPMaYxSniz5xoz6raDkvKfsR1gQh7NW1z48PBwxzdjVr5hHe-jlchaL67mgXm2ScS6yQCUiua90I-jQwhOIL7tysuEZBlO6x7gp7yyD_Y26Dc9LutMbfatH-hVRAeEfvDxHPfns1Laj-zcIhUVjXA0u_KJaRGOlJP1NFqrJ4SuY7DWX6Gm"/>
+</button>
+</div>
+</div>
+<div class="relative flex items-center gap-3">
+<div class="relative flex-1">
+<span class="material-icons-round absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-card-dark border-none rounded-2xl py-3.5 pl-12 pr-4 focus:ring-2 focus:ring-primary text-sm" placeholder="Search profiles or accessories..." type="text"/>
+</div>
+<button class="bg-primary text-black w-14 h-12 flex items-center justify-center rounded-2xl shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+<span class="material-icons-round">qr_code_scanner</span>
+</button>
+</div>
+</header>
+<main class="px-5 space-y-8 mt-4">
+<section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-lg font-semibold">Overview</h2>
+<button class="text-primary text-sm font-medium">View Reports</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white dark:bg-card-dark p-5 rounded-3xl border border-slate-200 dark:border-border-dark col-span-2 flex items-center justify-between">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Total Inventory Value</p>
+<p class="text-3xl font-bold mt-1 text-primary">€1,420,850</p>
+</div>
+<div class="bg-primary/10 p-3 rounded-2xl">
+<span class="material-icons-round text-primary text-3xl">inventory_2</span>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-3xl border border-slate-200 dark:border-border-dark">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center">
+<span class="material-icons-round text-red-500 text-sm">warning</span>
+</div>
+<span class="text-sm font-medium text-slate-500">Low Stock</span>
+</div>
+<p class="text-2xl font-bold">12</p>
+<p class="text-xs text-red-500 mt-1 font-medium">Requires action</p>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-3xl border border-slate-200 dark:border-border-dark">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center">
+<span class="material-icons-round text-blue-500 text-sm">local_shipping</span>
+</div>
+<span class="text-sm font-medium text-slate-500">Incoming</span>
+</div>
+<p class="text-2xl font-bold">24</p>
+<p class="text-xs text-blue-500 mt-1 font-medium">Arriving today</p>
+</div>
+</div>
+</section>
+<section>
+<div class="flex overflow-x-auto gap-3 hide-scrollbar -mx-5 px-5">
+<button class="flex-shrink-0 bg-primary text-black font-semibold px-6 py-2.5 rounded-full text-sm">All Items</button>
+<button class="flex-shrink-0 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark px-6 py-2.5 rounded-full text-sm font-medium">Profiles</button>
+<button class="flex-shrink-0 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark px-6 py-2.5 rounded-full text-sm font-medium">Accessories</button>
+<button class="flex-shrink-0 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark px-6 py-2.5 rounded-full text-sm font-medium">Insulation</button>
+</div>
+</section>
+<section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-lg font-semibold">Recent Activity</h2>
+<button class="text-primary text-sm font-medium">See All</button>
+</div>
+<div class="space-y-3">
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0">
+<span class="material-icons-round text-primary">add_box</span>
+</div>
+<div class="flex-1">
+<h3 class="text-sm font-semibold">M11000 Profile Stock-in</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">500 units added to Rack A-12</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-medium">10:45 AM</p>
+<p class="text-[10px] text-slate-500">John Doe</p>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0">
+<span class="material-icons-round text-primary">outbox</span>
+</div>
+<div class="flex-1">
+<h3 class="text-sm font-semibold">S560 Accessory Dispatch</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">200 kits released for Order #892</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-medium">09:15 AM</p>
+<p class="text-[10px] text-slate-500">Sarah K.</p>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0">
+<span class="material-icons-round text-red-500">priority_high</span>
+</div>
+<div class="flex-1">
+<h3 class="text-sm font-semibold">Inventory Discrepancy</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Rack C-04 flagged for recount</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-medium">Yesterday</p>
+<p class="text-[10px] text-slate-500">System</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-card-dark/80 ios-blur border-t border-slate-200 dark:border-border-dark px-6 py-4 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-icons-round">dashboard</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons-round">view_in_ar</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Inventory</span>
+</button>
+<div class="relative -top-8">
+<button class="w-14 h-14 bg-primary rounded-full shadow-xl shadow-primary/40 flex items-center justify-center text-black active:scale-90 transition-transform">
+<span class="material-icons-round text-3xl">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons-round">grid_view</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Racks</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons-round">settings</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Admin</span>
+</button>
+</nav>
+
+</body></html>

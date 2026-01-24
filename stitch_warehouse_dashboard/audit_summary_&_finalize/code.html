@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit Summary &amp; Finalize</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eccb13",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#181711",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #393628;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<div class="flex flex-col items-center flex-1 pr-12">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Cycle Count Summary</h2>
+<p class="text-xs text-gray-500 dark:text-[#b9b59d]">Zone A - Alumil Profiles</p>
+</div>
+</div>
+</nav>
+<!-- Content Area -->
+<main class="flex-1 overflow-y-auto pb-40">
+<!-- Stats Summary -->
+<div class="flex flex-wrap gap-4 p-4">
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-5 bg-white dark:bg-[#27251c] shadow-sm border border-gray-100 dark:border-transparent">
+<p class="text-gray-500 dark:text-[#b9b59d] text-sm font-medium uppercase tracking-wider">Total Items</p>
+<div class="flex items-baseline gap-2">
+<p class="text-slate-900 dark:text-white tracking-tight text-3xl font-bold">142</p>
+<span class="text-xs text-green-500 font-semibold">Processed</span>
+</div>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-5 bg-white dark:bg-[#27251c] shadow-sm border border-gray-100 dark:border-transparent">
+<p class="text-gray-500 dark:text-[#b9b59d] text-sm font-medium uppercase tracking-wider">Discrepancies</p>
+<div class="flex items-baseline gap-2">
+<p class="text-primary tracking-tight text-3xl font-bold">3</p>
+<span class="text-xs text-primary/80 font-semibold">Needs Review</span>
+</div>
+</div>
+</div>
+<!-- Section Header -->
+<div class="px-4 pt-4 pb-2 flex justify-between items-end">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Discrepancies Found</h3>
+<span class="text-xs text-gray-500 dark:text-[#b9b59d] italic">Tap to add notes</span>
+</div>
+<!-- Discrepancy Cards List -->
+<div class="flex flex-col gap-4 p-4">
+<!-- Card 1 -->
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-[#27251c] p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col gap-1 flex-1">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">P100-240 Thermal Profile</p>
+<div class="flex items-center gap-2 mt-1">
+<p class="text-gray-500 dark:text-[#b9b59d] text-sm font-normal">Expected: <span class="font-semibold text-slate-800 dark:text-white">50</span></p>
+<span class="text-gray-300">|</span>
+<p class="text-gray-500 dark:text-[#b9b59d] text-sm font-normal">Found: <span class="font-bold text-primary">48</span> <span class="text-primary">(-2)</span></p>
+</div>
+</div>
+<div class="w-20 h-20 bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Close up of aluminum thermal profile section" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCF1OTJW4N9nKNIsaZc1fk9EWy3iZR8zRWegd8TeDn7gnUsoSL1MtIJmOmt38xRf6n8lRZCWLeQSPW9aFUE01k2wNSxa_FGMassZkowpzcitE0-VwGSBv0tlgEnS0Fb9OQ6uaYal85PelONeAizNTuMVvrGLmRVBIPXPzXi_qBBDulnH0fwsdij2ztX3S4gzwT4PO-zTULv8ndpycVRZ-C_bRoSi2-cTNWbKq7RDzuN5iIF2Y12orVTvvgvBI4D5ewFHN3OFAFsKbK6");'>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 flex cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-gray-100 dark:bg-[#393628] text-slate-700 dark:text-white gap-2 text-sm font-medium">
+<span class="material-symbols-outlined text-[18px]">report_problem</span>
+<span class="truncate">Select Reason</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-gray-100 dark:bg-[#393628] text-slate-700 dark:text-white">
+<span class="material-symbols-outlined text-[18px]">note_add</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-[#27251c] p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col gap-1 flex-1">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">M11000 Corner Cleat</p>
+<div class="flex items-center gap-2 mt-1">
+<p class="text-gray-500 dark:text-[#b9b59d] text-sm font-normal">Expected: <span class="font-semibold text-slate-800 dark:text-white">120</span></p>
+<span class="text-gray-300">|</span>
+<p class="text-gray-500 dark:text-[#b9b59d] text-sm font-normal">Found: <span class="font-bold text-primary">115</span> <span class="text-primary">(-5)</span></p>
+</div>
+</div>
+<div class="w-20 h-20 bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Stack of metal corner cleats for windows" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB59hF8hMwemwuiZKz9ptE0Zo-6_Gf-eyiTfKANC9RUkaO4-EgPLWTbiH7mLVhFOwse9jAXbnz50qfmOgFP6AIgl2AUMP0rr0UGDsW7pmVN4GpihNOe-bmhYjM_5S7rpvABW70d4QotHkDL11pqcahp1-ZS-PlXUpy046wkctlfOCjltpyzKsILUvscW8C9zBmVnZBKpnrxGo1DaV_VqRWmOxZwWHFxW7jCDmEjwHEhRUJIbJ_mPYgIzsPz7-E87mukVYNQgq2CbuVO");'>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-lg p-3">
+<span class="material-symbols-outlined text-primary text-[18px]">sticky_note_2</span>
+<p class="text-xs text-primary font-medium italic">"Note: Found damaged batch in Bin 4"</p>
+</div>
+<button class="w-full flex cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-gray-100 dark:bg-[#393628] text-slate-700 dark:text-white gap-2 text-sm font-medium">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span class="truncate">Edit Note</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-[#27251c] p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col gap-1 flex-1">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">EPDM Gasket Roll - 50m</p>
+<div class="flex items-center gap-2 mt-1">
+<p class="text-gray-500 dark:text-[#b9b59d] text-sm font-normal">Expected: <span class="font-semibold text-slate-800 dark:text-white">15</span></p>
+<span class="text-gray-300">|</span>
+<p class="text-gray-500 dark:text-[#b9b59d] text-sm font-normal">Found: <span class="font-bold text-primary">16</span> <span class="text-primary">(+1)</span></p>
+</div>
+</div>
+<div class="w-20 h-20 bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Roll of black rubber gasket material" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBufWk5UXpryvOUrFLrVYMjHORnYiK0BXnAKgessS58dArUaEZz6ctdngxXIWU5HiyIbaVKlW6beyje0s6bnwgGEAy3GZ7fVSlnJnnhQixV2YAGIe2aQyGbnC9ryY6o100O8I00XpUwZpGqBjv7MGQL3zxo1kXMxgAbwInWW32DVWMnTvMUDf1PnM-0b-gJZn7O63Qh4NJzi16AA5uS72gUvdbdv6ekz8dcQRflWAgV9Inj6wHiS1fRj2YVH4OFKsC2wPg_5ERDGzu-");'>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 flex cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-gray-100 dark:bg-[#393628] text-slate-700 dark:text-white gap-2 text-sm font-medium">
+<span class="material-symbols-outlined text-[18px]">report_problem</span>
+<span class="truncate">Select Reason</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-gray-100 dark:bg-[#393628] text-slate-700 dark:text-white">
+<span class="material-symbols-outlined text-[18px]">note_add</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Footer Confirmation -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 p-4 pb-8">
+<div class="max-w-md mx-auto flex flex-col gap-4">
+<!-- Certification Checkbox -->
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer appearance-none size-6 border-2 border-gray-300 dark:border-[#393628] rounded-md checked:bg-primary checked:border-primary transition-all" type="checkbox"/>
+<span class="material-symbols-outlined absolute opacity-0 peer-checked:opacity-100 text-black text-[18px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-bold select-none">check</span>
+</div>
+<span class="text-sm font-medium text-slate-700 dark:text-gray-300 select-none">I certify this count is accurate and final</span>
+</label>
+<!-- Finalize Button -->
+<button class="w-full bg-primary hover:bg-yellow-500 text-black font-bold h-14 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-primary/20 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">verified_user</span>
+<span>Finalize Audit</span>
+</button>
+</div>
+</footer>
+</body></html>

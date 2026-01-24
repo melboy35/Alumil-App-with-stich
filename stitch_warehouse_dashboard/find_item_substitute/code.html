@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Find Item Substitute</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f9d406",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#23200f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-white/10">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<div class="text-primary flex size-10 shrink-0 items-center justify-start cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Find Substitute</h2>
+</div>
+</header>
+<main class="flex-1 w-full max-w-md mx-auto pb-32">
+<!-- Original Item (Unavailable) Section -->
+<div class="p-4">
+<p class="text-gray-500 dark:text-gray-400 text-xs font-bold uppercase tracking-widest mb-2">Original Item</p>
+<div class="flex items-stretch justify-between gap-4 rounded-xl bg-red-500/10 border border-red-500/20 p-4 shadow-lg">
+<div class="flex flex-col gap-1 flex-[2_2_0px]">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-red-500 text-sm">block</span>
+<p class="text-red-500 text-xs font-bold leading-normal uppercase">Out of Stock</p>
+</div>
+<p class="text-gray-900 dark:text-white text-lg font-bold leading-tight">M11000-01</p>
+<p class="text-gray-600 dark:text-[#ccc38e] text-sm font-normal leading-normal">6000mm | Silver Anodized</p>
+<p class="text-gray-600 dark:text-[#ccc38e] text-xs font-normal leading-normal">Alloy: 6060 | Profile Type: Frame</p>
+</div>
+<div class="w-24 h-24 bg-center bg-no-repeat bg-cover rounded-lg flex-shrink-0 border border-white/5" data-alt="Aluminum window profile cross section silver" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCOlQ1FzHjA3YQU3yJoDN3uXwy3FngTTXP6NVrhHFJvu666oCu7KkknCUaPOorYngY-wkFkDhi0lbFVYygTmHsNufI7a5k0v8lOdvTqzuLiMylgPpJnkF6cBeFJKjCswyqxepqqWvNUk9DzIz8yPEnUCvtghrLWYi5bZx3hLSNae67lCnrZQC3lSV4RKotr3Bw2bgvofEDcMoSWaGuM68aEjBpMqshHtwyYP34qfDt08nModWO4gT9HMHBFgvROGWuKQvLOePswFEci");'>
+</div>
+</div>
+</div>
+<!-- Filters/Chips -->
+<div class="px-4 py-2">
+<h3 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-tight mb-3">Recommended Substitutes</h3>
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-4 pr-4">
+<p class="text-black text-xs font-bold leading-normal">Best Match</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-200 dark:bg-[#4a4421] pl-4 pr-4">
+<span class="material-symbols-outlined text-sm dark:text-white">straighten</span>
+<p class="text-gray-900 dark:text-white text-xs font-medium leading-normal">Same Length</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-200 dark:bg-[#4a4421] pl-4 pr-4">
+<span class="material-symbols-outlined text-sm dark:text-white">inventory_2</span>
+<p class="text-gray-900 dark:text-white text-xs font-medium leading-normal">In Stock</p>
+</div>
+</div>
+</div>
+<!-- Substitute List -->
+<div class="space-y-1 mt-2">
+<!-- Substitute Item 1 (Selected) -->
+<div class="relative flex gap-4 bg-white dark:bg-white/5 border-2 border-primary px-4 py-4 justify-between transition-all mx-4 rounded-xl">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-[80px] shadow-sm" data-alt="Aluminum profile silver finish" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBvbcnOFWmU73ju8aQff4YVUC3zEmFiXVSCQ3UOthqoXklbpcfcjgxejc_q2IfXh9GmLEEwJZM9UmKGf946z21qwugWLuy_72Vbz15mL_Kj_9OD5ZFauI0ZJNYgqbyWUz9YW7bxtflMaPOJW3htJnhOaXjjWsL1GD24sGDSegcaeas3LVv1OrCVo4VjURNFT6z7EDDuhnpa3ndBwym8EIHLVw0pk-GRmHUhunYil3vpWnDByjYcZVlHT5RaRQzSuFpj7hDBM3sqEH7v");'></div>
+<div class="flex flex-1 flex-col justify-center gap-0.5">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">M11000-05</p>
+<p class="text-primary text-sm font-bold leading-normal">Location: R-04-B-12</p>
+<p class="text-gray-500 dark:text-[#ccc38e] text-xs font-normal leading-normal">Stock: <span class="text-green-500 font-bold">42 units</span></p>
+<p class="text-gray-500 dark:text-[#ccc38e] text-xs font-normal leading-normal">Length: 6000mm | Mill Finish</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex size-7 items-center justify-center">
+<input checked="" class="h-6 w-6 rounded-full border-primary border-2 bg-transparent text-primary checked:bg-primary focus:ring-0 focus:ring-offset-0 focus:outline-none" name="substitute_selection" type="radio"/>
+</div>
+</div>
+</div>
+<!-- Substitute Item 2 -->
+<div class="flex gap-4 bg-transparent px-4 py-4 justify-between border-b border-gray-100 dark:border-white/5 mx-4">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-[80px] opacity-80" data-alt="Aluminum profile dark gray" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBgfRpz23TaByOM347A7yY9JNE982VULO9zyTk3XFDyQwMC9woRyQPDguMtVRdQCg-tM-I9UGHk4z2ZEVLKMCZDxs9FUY6c3b17QPYpY0iPw1bVLtlBC5DdvDW0YG4bwTO15v8fVnBFN0kp929xqniRecq71mNt0bTIYAA65BRs0hReHUDSRHlkgTqEIdeiPnvGovQJiic5-sP-BL7CU0eZjjOLGUUD6RCx6gmqTRKuvxAbkQUbLbc2vF46VVQcNeIdrSSsw_tgumsC");'></div>
+<div class="flex flex-1 flex-col justify-center gap-0.5">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-tight">M11000-09-GR</p>
+<p class="text-gray-600 dark:text-[#ccc38e] text-sm font-normal leading-normal">Location: A-12-C-01</p>
+<p class="text-gray-500 dark:text-[#ccc38e] text-xs font-normal leading-normal">Stock: <span class="text-gray-900 dark:text-white font-bold">128 units</span></p>
+<p class="text-gray-500 dark:text-[#ccc38e] text-xs font-normal leading-normal">Length: 6000mm | Gray Powder</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex size-7 items-center justify-center">
+<input class="h-6 w-6 rounded-full border-gray-400 dark:border-[#6a612f] border-2 bg-transparent text-primary focus:ring-0 focus:ring-offset-0 focus:outline-none" name="substitute_selection" type="radio"/>
+</div>
+</div>
+</div>
+<!-- Substitute Item 3 -->
+<div class="flex gap-4 bg-transparent px-4 py-4 justify-between border-b border-gray-100 dark:border-white/5 mx-4">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-[80px] opacity-80" data-alt="Aluminum accessory part" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1WeoFWXOlvN5dR_0RGd-k2WjAPOTmOspoDjS-h8ztskJuOYR9et7lFvOJdjYHNFkFhz8tKgwyAaG-YmLY2u9i7ZzYz7ccRMxSQbtGltDwH6NXA7uvHwLG8BUWnGu_ntignytiHp_TQKvwjGTds2l0aQn1MhAILrZTUmuJT5Z3-Rbn-4QGbGS3YOsFDGmWGqsdlioU008IONgUFDRYycrP-XpRjlWRTfWyGmg0FxKsFyZF2WNRD9MvMEtxzVC68kCKwkF7fEmWhRqO");'></div>
+<div class="flex flex-1 flex-col justify-center gap-0.5">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-tight">M11000-01-SH</p>
+<p class="text-gray-600 dark:text-[#ccc38e] text-sm font-normal leading-normal">Location: B-02-F-04</p>
+<p class="text-gray-500 dark:text-[#ccc38e] text-xs font-normal leading-normal">Stock: <span class="text-gray-900 dark:text-white font-bold">15 units</span></p>
+<p class="text-gray-500 dark:text-[#ccc38e] text-xs font-normal leading-normal">Length: 5800mm | Short Batch</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex size-7 items-center justify-center">
+<input class="h-6 w-6 rounded-full border-gray-400 dark:border-[#6a612f] border-2 bg-transparent text-primary focus:ring-0 focus:ring-offset-0 focus:outline-none" name="substitute_selection" type="radio"/>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Action Button -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-white dark:bg-background-dark/90 backdrop-blur-xl border-t border-gray-200 dark:border-white/10 flex justify-center pb-8">
+<button class="w-full max-w-md h-14 bg-primary text-black font-bold text-lg rounded-xl flex items-center justify-center gap-2 shadow-[0_8px_30px_rgb(249,212,6,0.3)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined">check_circle</span>
+            Confirm Substitution
+        </button>
+</div>
+</body></html>

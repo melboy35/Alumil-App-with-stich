@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Packing Slip Preview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ecc813",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#181711",
+                        "surface-dark": "#221f10",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<div class="sticky top-0 z-20 bg-background-light dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-white/10">
+<div class="flex items-center p-4 justify-between">
+<div class="flex items-center gap-2">
+<button class="text-gray-900 dark:text-white p-1">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</button>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Packing Slip Preview</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="text-gray-900 dark:text-white">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 pb-32">
+<!-- Document "Sheet" -->
+<div class="bg-white dark:bg-surface-dark rounded-xl shadow-xl overflow-hidden border border-gray-200 dark:border-white/5">
+<!-- Branding Header -->
+<div class="p-6 border-b border-gray-100 dark:border-white/5 flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<div class="w-24 h-8 bg-primary rounded flex items-center justify-center font-bold text-black text-xs tracking-widest uppercase">
+                        ALUMIL
+                    </div>
+<span class="text-[10px] uppercase tracking-widest text-gray-500 dark:text-gray-400 mt-1 font-semibold">Warehouse Division</span>
+</div>
+<div class="text-right">
+<span class="bg-primary/20 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Printed</span>
+<p class="text-[10px] text-gray-500 mt-2 uppercase">Reference</p>
+<p class="text-sm font-bold text-gray-900 dark:text-white">SHP-123456789</p>
+</div>
+</div>
+<!-- Header Info Image (Abstract Pattern) -->
+<div class="@container">
+<div class="p-4">
+<div class="w-full bg-gradient-to-br from-primary/40 to-primary/10 flex flex-col justify-end overflow-hidden rounded-lg min-h-[120px] relative" data-alt="Abstract geometric gold pattern background">
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 2px 2px, rgba(0,0,0,0.2) 1px, transparent 0); background-size: 20px 20px;"></div>
+<div class="p-4 relative z-10">
+<h3 class="text-gray-900 font-bold text-xl">Shipment Profile</h3>
+<p class="text-gray-800 text-sm">International Logistics Center - Athens</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Customer Details Section -->
+<div class="px-6 py-4">
+<h3 class="text-gray-400 dark:text-[#b9b49d] text-xs font-bold uppercase tracking-widest mb-4">Customer Details</h3>
+<div class="bg-gray-50 dark:bg-black/20 rounded-lg p-4 mb-4">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">Construction Solutions Ltd.</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm mt-1">123 Industrial Area, Aspropyrgos<br/>Attica, 19300, Greece</p>
+<div class="flex items-center gap-2 mt-3 text-primary">
+<span class="material-symbols-outlined text-sm">person</span>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Attn: John Papadopoulos</span>
+</div>
+</div>
+<!-- Shipment Metadata -->
+<div class="grid grid-cols-2 gap-4 border-t border-gray-100 dark:border-white/5 pt-4">
+<div>
+<p class="text-gray-500 dark:text-[#b9b49d] text-[10px] font-bold uppercase">Date issued</p>
+<p class="text-gray-900 dark:text-white text-sm font-medium">Oct 24, 2023</p>
+</div>
+<div>
+<p class="text-gray-500 dark:text-[#b9b49d] text-[10px] font-bold uppercase">Purchase Order</p>
+<p class="text-gray-900 dark:text-white text-sm font-medium">PO-98765-AL</p>
+</div>
+</div>
+</div>
+<!-- Items Table -->
+<div class="mt-4">
+<div class="bg-gray-100 dark:bg-white/5 px-6 py-2 grid grid-cols-12 text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
+<div class="col-span-3">Code</div>
+<div class="col-span-5">Description</div>
+<div class="col-span-2 text-right">Qty</div>
+<div class="col-span-2 text-right">Wgt</div>
+</div>
+<!-- Row 1 -->
+<div class="px-6 py-4 grid grid-cols-12 border-b border-gray-100 dark:border-white/5 items-center">
+<div class="col-span-3 text-xs font-bold text-primary">M11000</div>
+<div class="col-span-5 text-xs text-gray-900 dark:text-white">Alumil Profile 6m Black</div>
+<div class="col-span-2 text-right text-xs font-semibold">25</div>
+<div class="col-span-2 text-right text-xs">140.5</div>
+</div>
+<!-- Row 2 -->
+<div class="px-6 py-4 grid grid-cols-12 border-b border-gray-100 dark:border-white/5 items-center">
+<div class="col-span-3 text-xs font-bold text-primary">S67000</div>
+<div class="col-span-5 text-xs text-gray-900 dark:text-white">Corner Joint Heavy</div>
+<div class="col-span-2 text-right text-xs font-semibold">100</div>
+<div class="col-span-2 text-right text-xs">12.0</div>
+</div>
+<!-- Row 3 -->
+<div class="px-6 py-4 grid grid-cols-12 border-b border-gray-100 dark:border-white/5 items-center">
+<div class="col-span-3 text-xs font-bold text-primary">A04421</div>
+<div class="col-span-5 text-xs text-gray-900 dark:text-white">EPDM Gasket Roll</div>
+<div class="col-span-2 text-right text-xs font-semibold">5</div>
+<div class="col-span-2 text-right text-xs">45.2</div>
+</div>
+<!-- Totals Section -->
+<div class="p-6 bg-gray-50 dark:bg-white/5 flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<p class="text-gray-500 dark:text-[#b9b49d] text-xs">Total Items</p>
+<p class="text-gray-900 dark:text-white text-sm font-bold">130 pcs</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-gray-500 dark:text-[#b9b49d] text-xs">Total Gross Weight</p>
+<p class="text-primary text-base font-black">197.7 kg</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Note -->
+<p class="text-center text-gray-500 dark:text-gray-400 text-[10px] mt-6 px-10">
+            This packing slip is a digital copy generated by the Alumil Inventory System. For official customs use, please refer to the stamped physical documentation.
+        </p>
+</main>
+<!-- Fixed Action Buttons -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-t border-gray-200 dark:border-white/10 z-30">
+<div class="flex gap-3 max-w-lg mx-auto">
+<button class="flex-1 bg-primary hover:bg-primary/90 text-black h-14 rounded-xl flex items-center justify-center gap-2 font-bold transition-all shadow-lg active:scale-95">
+<span class="material-symbols-outlined">print</span>
+<span>Print to Warehouse</span>
+</button>
+<button class="w-14 h-14 bg-white dark:bg-white/10 text-gray-900 dark:text-white rounded-xl flex items-center justify-center border border-gray-200 dark:border-white/10 transition-all active:scale-95">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</body></html>

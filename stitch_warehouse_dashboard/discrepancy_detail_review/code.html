@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#2b8cee",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101922",
+                "surface-dark": "#1a2632",
+                "danger": "#ef4444",
+                "success": "#22c55e",
+              },
+              fontFamily: {
+                "display": ["Manrope"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<title>Discrepancy Detail Review</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- iOS Status Bar Placeholder (Visual only) -->
+<div class="h-12 w-full flex items-center justify-between px-6 bg-background-light dark:bg-background-dark sticky top-0 z-50">
+<span class="text-sm font-semibold">9:41</span>
+<div class="flex gap-1.5 items-center">
+<span class="material-icons text-sm">signal_cellular_alt</span>
+<span class="material-icons text-sm">wifi</span>
+<span class="material-icons text-sm rotate-90">battery_full</span>
+</div>
+</div>
+<!-- Top Navigation -->
+<header class="px-4 py-3 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-background-light dark:bg-background-dark">
+<button class="flex items-center text-primary">
+<span class="material-icons">chevron_left</span>
+<span class="text-lg">Alerts</span>
+</button>
+<h1 class="text-lg font-bold">Review Discrepancy</h1>
+<div class="w-12"></div> <!-- Spacer for centering -->
+</header>
+<main class="flex-1 overflow-y-auto pb-40">
+<!-- Status Indicator -->
+<div class="px-4 py-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-danger/10 text-danger rounded-full text-xs font-bold uppercase tracking-wider">
+<span class="w-2 h-2 bg-danger rounded-full animate-pulse"></span>
+                High Variance Alert
+            </div>
+</div>
+<!-- Product Card -->
+<section class="px-4 mb-6">
+<div class="bg-white dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex gap-4">
+<div class="w-24 h-24 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Technical aluminum profile cross section design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkp1_njT97PNZruKAweQO39AMJI15ab9KsGigWJsQT-b1MI51gm_xG5jNrc72bZenQESiHola2Hh79PZ1W1Z7ASRLtF3NpUkni7pGdUnx5XxL05t57ktQt-nc9AOqsaVfscJ1kBIBxDJQpWtqq1HfZ7oLfIz1vYBMnjhuzTT0N4_X3CQ5d33dCk9PSXD-zvXtKacoyqhPmnKjNo7MlxPmp8WoGjS_bLqLCdzbMOObX-d_VdLl21-misslzYTaiYNmWi8ebpn6AAX4I"/>
+</div>
+<div class="flex flex-col justify-center">
+<span class="text-primary text-xs font-bold mb-1">SKU: ALU-M705-12</span>
+<h2 class="text-xl font-bold leading-tight mb-1">Thermal Break Profile</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Series: Alumil M11000 • 2000mm</p>
+</div>
+</div>
+</section>
+<!-- Comparison Table -->
+<section class="px-4 mb-6">
+<div class="bg-white dark:bg-surface-dark rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="grid grid-cols-3 bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
+<div class="p-4 text-xs font-bold text-slate-500 uppercase">System</div>
+<div class="p-4 text-xs font-bold text-slate-500 uppercase">Physical</div>
+<div class="p-4 text-xs font-bold text-slate-500 uppercase">Variance</div>
+</div>
+<div class="grid grid-cols-3 items-center">
+<div class="p-6">
+<span class="text-2xl font-bold">142</span>
+<p class="text-[10px] text-slate-400">UNITS</p>
+</div>
+<div class="p-6 border-x border-slate-100 dark:border-slate-800">
+<span class="text-2xl font-bold">138</span>
+<p class="text-[10px] text-slate-400">UNITS</p>
+</div>
+<div class="p-6 bg-danger/5">
+<span class="text-2xl font-bold text-danger">-4</span>
+<p class="text-[10px] text-danger/80">UNITS (2.8%)</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Auditor Info -->
+<section class="px-4 mb-6">
+<h3 class="text-sm font-bold text-slate-500 uppercase mb-3 px-1">Audit Details</h3>
+<div class="bg-white dark:bg-surface-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 mb-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Warehouse auditor portrait photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrjj_OSsFYKUQyGx6c8E2kwKzSvlENER74rSyX0fHANT-MybXF9EbjXO1B4p0LTRKrl_8m1TmIiX_0GcglEyUnoz3ZZSnQhctM1gDJ-i0G34uALvBLFjkiOOf-ltT0CuolgXXfTedccUGG_feyQjvLACQIl_IWx0VMztvqUm1ETjJk3aavcwzlGqwt2ZFyF_A7wWL5LRFqFeQy9sSi5iYfKyKXGlQJlclp5a1WSiKmQOUjc-RGJlvuM29wyOqYGYZ23qnJ0VYrcXLi"/>
+</div>
+<div>
+<p class="font-bold">Marco Rossini</p>
+<p class="text-xs text-slate-500">Floor Supervisor • Oct 24, 14:22</p>
+</div>
+<div class="ml-auto">
+<span class="text-xs font-medium text-slate-400 italic">ID #88291</span>
+</div>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 mb-2">AUDITOR NOTES</p>
+<div class="bg-slate-50 dark:bg-slate-900/80 p-3 rounded-lg border border-slate-100 dark:border-slate-800">
+<p class="text-sm text-slate-700 dark:text-slate-300 italic leading-relaxed">
+                            "Discovered a damaged pallet near Section B, Bay 4. Four units of SKU-M705 were significantly bent and removed from the active stock shelf. Awaiting disposal authorization."
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- History Link Shortcut -->
+<div class="px-4">
+<button class="w-full flex items-center justify-between p-4 bg-primary/5 border border-primary/20 rounded-xl text-primary font-semibold">
+<div class="flex items-center gap-2">
+<span class="material-icons">history</span>
+                    Investigate History
+                </div>
+<span class="material-icons">chevron_right</span>
+</button>
+</div>
+</main>
+<!-- Sticky Bottom Actions -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 px-4 pt-4 pb-8 flex flex-col gap-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg transition-all active:scale-[0.98]">
+            Approve Adjustment
+        </button>
+<button class="w-full bg-transparent border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold py-4 rounded-xl transition-all">
+            Request Recount
+        </button>
+<!-- iPhone Home Indicator -->
+<div class="mt-4 mx-auto w-32 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
+</footer>
+</body></html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pick List Progress Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .progress-glow {
+            box-shadow: 0 0 10px rgba(244, 192, 37, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<!-- Sticky Top App Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-white/10">
+<div class="flex items-center p-4 pb-3 justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 flex items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<h2 class="text-lg font-extrabold leading-tight tracking-tight">Pick List Tracker</h2>
+<div class="flex items-center gap-1.5">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+</span>
+<p class="text-[10px] uppercase font-bold tracking-wider text-green-500">Live Status</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 items-center justify-center rounded-full bg-slate-100 dark:bg-white/5 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-xl">search</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-full bg-slate-100 dark:bg-white/5 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-3 px-4 py-3 overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-white/5">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-4 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-background-dark text-sm">filter_alt</span>
+<p class="text-background-dark text-xs font-bold uppercase tracking-wider">All Picks</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-white/10 px-4">
+<p class="text-slate-600 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">By Staff</p>
+<span class="material-symbols-outlined text-sm opacity-60">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-white/10 px-4">
+<p class="text-slate-600 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">By Zone</p>
+<span class="material-symbols-outlined text-sm opacity-60">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-white/10 px-4">
+<p class="text-slate-600 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">By Status</p>
+<span class="material-symbols-outlined text-sm opacity-60">expand_more</span>
+</button>
+</div>
+</header>
+<main class="p-4 space-y-4 pb-24">
+<!-- Section Header -->
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Active Orders (12)</h3>
+<span class="material-symbols-outlined text-slate-400">sort</span>
+</div>
+<!-- Card 1: High Priority -->
+<div class="bg-white dark:bg-[#1e1e1e] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm">
+<div class="p-4 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-0.5">
+<h4 class="text-lg font-bold text-primary tracking-tight">#AL-9921</h4>
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">person</span>
+<p class="text-xs font-medium">Michael Chen</p>
+</div>
+</div>
+<span class="bg-red-500/10 text-red-500 text-[10px] font-black px-2 py-1 rounded uppercase tracking-tighter border border-red-500/20">High Priority</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest">Progress</p>
+<p class="text-lg font-black text-primary leading-none">65%</p>
+</div>
+<div class="h-3 w-full bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full progress-glow" style="width: 65%;"></div>
+</div>
+<div class="flex justify-between text-[11px] font-bold text-slate-400 uppercase tracking-tighter">
+<span>42 / 65 Items</span>
+<span>Est. 12m left</span>
+</div>
+</div>
+<div class="pt-4 mt-2 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">package_2</span>
+</div>
+<div class="flex flex-col">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Current Stage</p>
+<p class="text-xs font-bold text-slate-900 dark:text-white">Moving to Packing</p>
+</div>
+</div>
+<button class="h-8 px-4 rounded-lg bg-slate-100 dark:bg-white/5 text-xs font-bold text-slate-900 dark:text-white hover:bg-primary transition-colors hover:text-background-dark">
+                        Details
+                    </button>
+</div>
+</div>
+</div>
+<!-- Card 2: Medium Priority -->
+<div class="bg-white dark:bg-[#1e1e1e] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm">
+<div class="p-4 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-0.5">
+<h4 class="text-lg font-bold text-primary tracking-tight">#AL-9844</h4>
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">person</span>
+<p class="text-xs font-medium">Elena Rodriguez</p>
+</div>
+</div>
+<span class="bg-primary/10 text-primary text-[10px] font-black px-2 py-1 rounded uppercase tracking-tighter border border-primary/20">Med Priority</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest">Progress</p>
+<p class="text-lg font-black text-primary leading-none">12%</p>
+</div>
+<div class="h-3 w-full bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full progress-glow" style="width: 12%;"></div>
+</div>
+<div class="flex justify-between text-[11px] font-bold text-slate-400 uppercase tracking-tighter">
+<span>4 / 32 Items</span>
+<span>Est. 45m left</span>
+</div>
+</div>
+<div class="pt-4 mt-2 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">location_on</span>
+</div>
+<div class="flex flex-col">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Current Stage</p>
+<p class="text-xs font-bold text-slate-900 dark:text-white">Zone B • Aisle 4</p>
+</div>
+</div>
+<button class="h-8 px-4 rounded-lg bg-slate-100 dark:bg-white/5 text-xs font-bold text-slate-900 dark:text-white hover:bg-primary transition-colors hover:text-background-dark">
+                        Details
+                    </button>
+</div>
+</div>
+</div>
+<!-- Card 3: Normal Priority -->
+<div class="bg-white dark:bg-[#1e1e1e] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm">
+<div class="p-4 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-0.5">
+<h4 class="text-lg font-bold text-primary tracking-tight">#AL-1002</h4>
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">person</span>
+<p class="text-xs font-medium">David Smith</p>
+</div>
+</div>
+<span class="bg-blue-500/10 text-blue-400 text-[10px] font-black px-2 py-1 rounded uppercase tracking-tighter border border-blue-500/20">Normal</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest">Progress</p>
+<p class="text-lg font-black text-primary leading-none">94%</p>
+</div>
+<div class="h-3 w-full bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full progress-glow" style="width: 94%;"></div>
+</div>
+<div class="flex justify-between text-[11px] font-bold text-slate-400 uppercase tracking-tighter">
+<span>82 / 87 Items</span>
+<span>Est. 2m left</span>
+</div>
+</div>
+<div class="pt-4 mt-2 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">fact_check</span>
+</div>
+<div class="flex flex-col">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Current Stage</p>
+<p class="text-xs font-bold text-slate-900 dark:text-white">Final Quality Check</p>
+</div>
+</div>
+<button class="h-8 px-4 rounded-lg bg-slate-100 dark:bg-white/5 text-xs font-bold text-slate-900 dark:text-white hover:bg-primary transition-colors hover:text-background-dark">
+                        Details
+                    </button>
+</div>
+</div>
+</div>
+<!-- Heatmap/Overview Mini-Map Area (Mockup) -->
+<div class="mt-8 space-y-3">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Warehouse Hotspots</h3>
+<div class="relative w-full h-40 rounded-xl bg-slate-200 dark:bg-white/5 border border-slate-200 dark:border-white/5 overflow-hidden">
+<div class="absolute inset-0 opacity-40 bg-center bg-cover" data-alt="Technical blueprint map of warehouse layout showing aisle zones" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARMcl3vIXlhC0EOxwUguRSvTDxuEspbEL2pupOKSIakhZ4fez1u-WnlQFpJT5vsoJOV_BWy8ScXw67nD-7z-IiGeR36UGijRKBDuvsef6mSfk_BsnYSfIRDBd1ILBqvIykIVvD4VFYl1hd2jR4_cKJnoyBZIHm631BrSC8Uv4GjtORG0mbXjtqLidJ-nxCwceZ1Pl7Dy7fc7titdDVvn94xdIrp1vX8FI9V1hvRAr33SMrCVUDxAZH6OPWZoTm7To44pStEx-42-bA');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
+<div class="absolute bottom-3 left-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">location_on</span>
+<p class="text-[10px] font-bold text-white uppercase tracking-wider">Active in Zone B (Aisles 1-12)</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (iOS style) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-background-light/90 dark:bg-background-dark/90 ios-blur border-t border-slate-200 dark:border-white/10 pb-6 pt-2">
+<div class="flex justify-around items-center max-w-md mx-auto">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-2xl">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Picks</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-2xl">group</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Staff</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-2xl">inventory</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Inventory</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Admin</span>
+</button>
+</div>
+</nav>
+</body></html>

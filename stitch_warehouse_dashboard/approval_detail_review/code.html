@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Approval Detail Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#181611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-white/10">
+<div class="flex items-center p-4 pb-4 justify-between">
+<div class="text-white flex size-10 shrink-0 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Approval Review #8821</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-transparent text-white">
+<span class="material-symbols-outlined">info</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<!-- Conflict Section Header -->
+<div class="px-4 pt-6">
+<h3 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">Conflict Comparison</h3>
+<p class="text-[#bab29c] text-sm mt-1">Review the discrepancy between current request and system records.</p>
+</div>
+<!-- Comparison Cards -->
+<div class="grid grid-cols-2 gap-3 p-4">
+<div class="flex flex-col gap-3 p-4 bg-white/5 rounded-xl border border-white/10">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg overflow-hidden relative" data-alt="industrial warehouse rack with profile extrusions" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBycyRBArVxLmGf7RCFrKrgue9Tw5IXyjamRkRO785Dd-vTXG5-cpGDIx9iBH3-q6JA_ZLCGYbgP6AXXtsaB5TT3uWBcj6Enbl6O1tTLPiHSi5oy5NBFWRZIc1cDE7gqBgl-6fjgCJpgxKsOMFG2OtEU1_GfIzvPiGwsYc3FBIyQ2Bk2feD0DyfhWLeTf0zpghzkvx-5zXYwtvDaTXlxvI4oPCuQTEX0o7VmUKoJ14nphHB2t50rueCA3WA4KMjkX3fPIJ5IztwGy1V");'>
+<div class="absolute top-2 left-2 bg-primary text-black text-[10px] font-bold px-2 py-0.5 rounded">NEW REQUEST</div>
+</div>
+<div>
+<p class="text-primary text-lg font-bold leading-tight">450 units</p>
+<p class="text-white text-sm font-medium mt-1">Profile AL-204</p>
+<p class="text-[#bab29c] text-xs leading-normal">Zone 4 • Rack B-12</p>
+<p class="text-[#bab29c] text-xs leading-normal">By: John S.</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-4 bg-white/5 rounded-xl border border-primary/30">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg overflow-hidden relative" data-alt="digital warehouse inventory management screen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBu_EYIKDIbkqYvY658vNhd403oyaOdNrN8Edye2gsSAnHioAYxycl2XC-qnbQrc1HSJhdwqujJgzwMWb18Oq6CKVa0T_x-4JfT6SYDSg7cuWw3s89WlFbEpjHETzuuDUCvAahDryZVosLSWeCUMi2bQMZoOJjYW9BQYn4CP2tQkxPe21jh4QTfSo5p7ANPJImONx7WUMpVpKF1VDPgOvimCQnLu_Bja969lL1y_4sX15mv3O9_yr-wRCaRd8rFo-CVcrTSfMRb5tQW");'>
+<div class="absolute top-2 left-2 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded">SYSTEM LOG</div>
+</div>
+<div>
+<p class="text-primary text-lg font-bold leading-tight">520 units</p>
+<p class="text-white text-sm font-medium mt-1">Mismatch Detected</p>
+<p class="text-[#bab29c] text-xs leading-normal">Last Audit: 2h ago</p>
+<p class="text-[#bab29c] text-xs leading-normal">Automated Log</p>
+</div>
+</div>
+</div>
+<!-- Action Links -->
+<div class="px-4 space-y-2">
+<div class="flex items-center gap-4 bg-white/5 rounded-xl px-4 min-h-[64px] justify-between border border-white/5 cursor-pointer active:bg-white/10 transition-colors">
+<div class="flex items-center gap-4">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-10">
+<span class="material-symbols-outlined">history</span>
+</div>
+<p class="text-white text-base font-medium flex-1 truncate">View Item History</p>
+</div>
+<div class="shrink-0 text-[#bab29c]">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white/5 rounded-xl px-4 min-h-[64px] justify-between border border-white/5 cursor-pointer active:bg-white/10 transition-colors">
+<div class="flex items-center gap-4">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-10">
+<span class="material-symbols-outlined">warehouse</span>
+</div>
+<p class="text-white text-base font-medium flex-1 truncate">Check Other Racks</p>
+</div>
+<div class="shrink-0 text-[#bab29c]">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Feedback Section -->
+<div class="p-4 mt-4">
+<label class="text-white text-sm font-bold block mb-3">Decision Notes</label>
+<textarea class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white placeholder-[#bab29c] focus:ring-primary focus:border-primary min-h-[120px] text-sm" placeholder="Add feedback or specific instructions for the warehouse team..."></textarea>
+</div>
+</main>
+<!-- Fixed Bottom Actions -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-dark/80 backdrop-blur-xl border-t border-white/10">
+<div class="max-w-md mx-auto space-y-3">
+<!-- Decision Toggle -->
+<div class="flex p-1 bg-white/5 rounded-lg border border-white/10">
+<button class="flex-1 py-2 text-sm font-bold rounded-md bg-white/10 text-white">Deny Request</button>
+<button class="flex-1 py-2 text-sm font-bold rounded-md text-[#bab29c]">Approve Adjust</button>
+</div>
+<!-- Final CTA -->
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">check_circle</span>
+                Finalize Decision
+            </button>
+</div>
+</div>
+</body></html>

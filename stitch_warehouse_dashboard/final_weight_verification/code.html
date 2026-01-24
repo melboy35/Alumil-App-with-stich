@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Final Weight Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ecc813",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#221f10",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-10 bg-background-light dark:bg-background-dark border-b border-gray-200 dark:border-white/10">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-black dark:text-white cursor-pointer">arrow_back_ios</span>
+</div>
+<h2 class="text-black dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Final Weight Verification</h2>
+<div class="flex items-center justify-end">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">bluetooth_connected</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-md mx-auto w-full overflow-y-auto">
+<!-- Stats / Target Weight -->
+<div class="p-4">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 shadow-sm">
+<p class="text-gray-500 dark:text-[#b9b49d] text-sm font-medium uppercase tracking-wider">Target Weight</p>
+<div class="flex items-baseline gap-2">
+<p class="text-black dark:text-white text-3xl font-bold leading-tight tabular-nums">450.00</p>
+<p class="text-gray-400 dark:text-[#b9b49d] text-lg font-medium">kg</p>
+</div>
+</div>
+</div>
+<!-- Live Scale Reading (The Headline) -->
+<div class="px-4 py-8 flex flex-col items-center justify-center">
+<div class="relative flex items-center justify-center w-full aspect-square max-w-[280px] rounded-full border-[8px] border-primary shadow-[0_0_40px_rgba(236,200,19,0.2)]">
+<div class="flex flex-col items-center">
+<span class="text-primary text-xs font-bold tracking-widest uppercase mb-1">Live Reading</span>
+<h1 class="text-primary tracking-tight text-5xl font-black leading-none tabular-nums">449.20</h1>
+<span class="text-primary/70 text-xl font-bold mt-1">kg</span>
+</div>
+<!-- Corner Indicators for Industrial Feel -->
+<div class="absolute -top-2 -right-2 bg-primary text-black px-2 py-1 rounded text-[10px] font-black uppercase">IoT Active</div>
+</div>
+<!-- MetaText -->
+<div class="mt-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<p class="text-primary text-sm font-bold leading-normal tracking-wide uppercase">Within 2% Tolerance</p>
+</div>
+</div>
+<!-- SectionHeader -->
+<div class="px-4 pb-2 pt-4">
+<div class="flex justify-between items-center">
+<h3 class="text-black dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Shipment Contents</h3>
+<span class="text-gray-500 dark:text-[#b9b49d] text-xs font-medium px-2 py-1 bg-gray-100 dark:bg-white/10 rounded">3 Items</span>
+</div>
+</div>
+<!-- Shipment List Items -->
+<div class="px-4 flex flex-col gap-3 pb-32">
+<div class="flex items-center justify-between p-4 bg-white dark:bg-white/5 rounded-lg border border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-gray-100 dark:bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400">inventory_2</span>
+</div>
+<div>
+<p class="text-black dark:text-white font-semibold">Alumil M11000 Profile</p>
+<p class="text-gray-500 dark:text-[#b9b49d] text-xs">Length: 6.0m • Black Anodized</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-black dark:text-white font-bold">x 45</p>
+<p class="text-gray-400 text-[10px] uppercase">412.5 kg</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-white dark:bg-white/5 rounded-lg border border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-gray-100 dark:bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400">grid_view</span>
+</div>
+<div>
+<p class="text-black dark:text-white font-semibold">Corner Brackets (Large)</p>
+<p class="text-gray-500 dark:text-[#b9b49d] text-xs">Die-cast Aluminum • Heavy Duty</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-black dark:text-white font-bold">x 120</p>
+<p class="text-gray-400 text-[10px] uppercase">31.2 kg</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-white dark:bg-white/5 rounded-lg border border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-gray-100 dark:bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400">package_2</span>
+</div>
+<div>
+<p class="text-black dark:text-white font-semibold">EPDM Sealing Gaskets</p>
+<p class="text-gray-500 dark:text-[#b9b49d] text-xs">Rolls • 50m per unit</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-black dark:text-white font-bold">x 4</p>
+<p class="text-gray-400 text-[10px] uppercase">5.5 kg</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Button (Sticky/Fixed) -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-light dark:from-background-dark via-background-light/95 dark:via-background-dark/95 to-transparent">
+<div class="max-w-md mx-auto">
+<button class="w-full bg-primary hover:bg-primary/90 text-black font-black text-lg py-4 rounded-xl flex items-center justify-center gap-3 transition-colors shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">local_shipping</span>
+                CONFIRM &amp; SHIP
+            </button>
+<p class="text-center text-gray-500 dark:text-[#b9b49d] text-[10px] mt-2 font-medium tracking-widest uppercase">
+                System timestamp: 2023-10-27 14:32:01
+            </p>
+</div>
+</div>
+</body></html>

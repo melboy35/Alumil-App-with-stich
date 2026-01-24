@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rack Cycle Count Task</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eccb13",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .ios-bottom-bar {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col font-display">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-50 bg-[#181711] border-b border-[#393628] px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</div>
+<div>
+<h1 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Rack: B-12-04</h1>
+<p class="text-[#b9b59d] text-xs font-medium">Cycle Count Task</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center size-10 rounded-lg bg-[#393628] text-white">
+<span class="material-symbols-outlined">info</span>
+</button>
+</div>
+</nav>
+<!-- Header Info / Assigned By -->
+<div class="bg-[#181711] border-b border-[#393628]">
+<div class="flex items-center gap-4 px-4 min-h-[72px] py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 border-2 border-primary/30" data-alt="Avatar of the warehouse manager" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBPifPA15qti5E35OPtJ_9H0uzo3aJyLEhLzdlNmVMfQGx8mpW7riC6E-8LQwobPQGUUKy-JiG38IJVfke11BL5gPSqaqtTNow8jMAGe7qghcBjVxFzxjXROBQex8ZrZ0BUvIOqnyE9ONNgvYfPHyGFdTBh2Jw7_Azf_fmuPl4O3crxYCbxFb55JB7V_3s2ZeyK4fsQM1nRsCZ5SSoY7tfhgwKzsoUjj37qJeasGSGB6j-O9cxv0TAj505xRvrnR04izHDlqmCmxKQh");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-white text-sm font-medium leading-normal line-clamp-1">Assigned By</p>
+<p class="text-[#b9b59d] text-xs font-normal leading-normal line-clamp-2">Alex Thompson • Warehouse Manager</p>
+</div>
+<div class="ml-auto flex flex-col items-end">
+<span class="text-primary text-[10px] font-bold uppercase tracking-wider bg-primary/10 px-2 py-1 rounded">Priority</span>
+<span class="text-white text-xs mt-1">Due: Today</span>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto pb-32">
+<div class="flex items-center justify-between px-4 pt-6 pb-2">
+<h3 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Items to Audit</h3>
+<span class="text-[#b9b59d] text-sm">2 of 3 Verified</span>
+</div>
+<!-- Item Card 1: Match State -->
+<div class="p-4">
+<div class="flex flex-col gap-4 rounded-xl bg-[#1e1e1e] border border-green-500/50 p-4 shadow-lg ring-1 ring-green-500/20">
+<div class="flex justify-between items-start gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>
+<p class="text-white text-base font-bold leading-tight">Profile AL-450</p>
+</div>
+<p class="text-[#b9b59d] text-sm font-normal leading-normal">SKU: 99403-22 • Expected: 20 units</p>
+</div>
+<div class="size-16 bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Silver aluminum profile extrusion detail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIEuhjQRGDYC6g5IojivBg3Ut_C1-Aq216p-sqX5QWabkY5bjp2t53T8XEuycXFZR1KloFi5JS4alqXezBD4j-Vv3uF28tkFyOrYsuanwLCZMjAwWfR3ibiqpIyRma0OV43vKAAg34LZHm45xgbfdY1KGAgODgHaFO6x3vmhviaqOvHyhQI7dq3VcZSHdeLavKbvdiOtaLJJEZBK3_ZJrIUWG4Y7TD6Nx4VD1HWd8zbj1o29JzB9b4c7w4HdVzfQKlRO32WFgVOYZV");'></div>
+</div>
+<div class="flex items-center gap-4">
+<label class="flex-1">
+<p class="text-[#b9b59d] text-[10px] font-bold uppercase tracking-widest pb-1">Actual Count</p>
+<div class="flex w-full items-stretch rounded-lg">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#54503b] bg-[#27251c] h-14 placeholder:text-[#b9b59d] p-4 text-xl font-bold" type="number" value="20"/>
+</div>
+</label>
+<div class="flex flex-col items-center justify-end h-14 pb-1">
+<button class="flex size-14 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-[#393628] text-primary border border-primary/20">
+<span class="material-symbols-outlined" style="font-size: 28px;">barcode_scanner</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between bg-green-500/10 px-3 py-2 rounded-lg border border-green-500/20">
+<span class="text-green-500 text-xs font-bold uppercase tracking-wider">Status: MATCH</span>
+<span class="material-symbols-outlined text-green-500 text-sm">verified</span>
+</div>
+</div>
+</div>
+<!-- Item Card 2: Mismatch State -->
+<div class="p-4 pt-0">
+<div class="flex flex-col gap-4 rounded-xl bg-[#1e1e1e] border border-red-500/50 p-4 shadow-lg ring-1 ring-red-500/20">
+<div class="flex justify-between items-start gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-red-500 text-sm">warning</span>
+<p class="text-white text-base font-bold leading-tight">Corner Joint X2</p>
+</div>
+<p class="text-[#b9b59d] text-sm font-normal leading-normal">SKU: 11204-00 • Expected: 50 units</p>
+</div>
+<div class="size-16 bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Industrial metal corner joint connector" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANTnmxMczhCNoow-11Z0DJ34uaSm94TZ02xwL-4-NxpaXgcHzTGVmLT1pgXpSTBBVosS-_XqPONtH4gPblaBgY5zClT0uI8VUae-gUKxeSnVIaj9uCsfPqVsze-I_6e0ngXnH1tDMO-bC_DBmD4HAGUngnvvcUgeA6lF1uz9UGss0A7jYe7MzHquy-rpmzB_pAlNXNeJ7OilhrvDQIOenjKGRIOpqO16OO1AMuwdQD_j7w25-9u9Ow-MVAtjbxqmLwT2Una72U8e_B");'></div>
+</div>
+<div class="flex items-center gap-4">
+<label class="flex-1">
+<p class="text-[#b9b59d] text-[10px] font-bold uppercase tracking-widest pb-1">Actual Count</p>
+<div class="flex w-full items-stretch rounded-lg">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-red-500/50 bg-[#27251c] h-14 placeholder:text-[#b9b59d] p-4 text-xl font-bold" type="number" value="48"/>
+</div>
+</label>
+<div class="flex flex-col items-center justify-end h-14 pb-1">
+<button class="flex size-14 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-[#393628] text-primary border border-primary/20">
+<span class="material-symbols-outlined" style="font-size: 28px;">barcode_scanner</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between bg-red-500/10 px-3 py-2 rounded-lg border border-red-500/20">
+<span class="text-red-500 text-xs font-bold uppercase tracking-wider">Status: MISMATCH (-2)</span>
+<span class="material-symbols-outlined text-red-500 text-sm">error</span>
+</div>
+</div>
+</div>
+<!-- Item Card 3: Pending State -->
+<div class="p-4 pt-0">
+<div class="flex flex-col gap-4 rounded-xl bg-[#1e1e1e] border border-white/10 p-4 shadow-lg">
+<div class="flex justify-between items-start gap-4">
+<div class="flex flex-col gap-1">
+<p class="text-white text-base font-bold leading-tight">Rubber Seal M-12</p>
+<p class="text-[#b9b59d] text-sm font-normal leading-normal">SKU: 00481-99 • Expected: 100 units</p>
+</div>
+<div class="size-16 bg-center bg-no-repeat aspect-square bg-cover rounded-lg grayscale" data-alt="Roll of black rubber sealing strip" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQG9zfutfbUWpRdou7c9xrTGYDqCPzCG9v4IO8IhinwVEFQywBy1A4Ij-dK_cLpQ1NUWJJT3AnF02MeYg1kW0nKvUorMw80Ii--aRfqOtdZecSSyZl0rbKCWNUYSCghU4NVSVbjw6Z73esydOgrh5-7kYlKtVzJb3MpdLWLp7wA6C5ypIBdOPNPd2dlS6--wHxmIEI8VubwR9CCATsPANLPctFD4dWoGDcrC3oYqYfe6O_qGiTzG8JPX5hlDYoIZwG9P2n6AAgxTH5");'></div>
+</div>
+<div class="flex items-center gap-4">
+<label class="flex-1">
+<p class="text-[#b9b59d] text-[10px] font-bold uppercase tracking-widest pb-1">Actual Count</p>
+<div class="flex w-full items-stretch rounded-lg">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#54503b] bg-[#27251c] h-14 placeholder:text-[#54503b] p-4 text-xl font-bold" placeholder="Enter quantity" type="number"/>
+</div>
+</label>
+<div class="flex flex-col items-center justify-end h-14 pb-1">
+<button class="flex size-14 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-[#393628] text-primary border border-primary/20">
+<span class="material-symbols-outlined" style="font-size: 28px;">barcode_scanner</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom Footer Actions -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-[#181711]/90 ios-bottom-bar border-t border-[#393628]">
+<div class="max-w-md mx-auto">
+<div class="flex justify-between items-center mb-3">
+<span class="text-xs text-[#b9b59d] font-medium">Audit Progress</span>
+<span class="text-xs text-white font-bold">66% Complete</span>
+</div>
+<div class="w-full bg-[#393628] rounded-full h-1.5 mb-4">
+<div class="bg-primary h-1.5 rounded-full" style="width: 66%"></div>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 bg-primary text-[#181711] gap-2 text-base font-extrabold leading-normal tracking-[0.015em] shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span>SUBMIT AUDIT</span>
+</button>
+</div>
+</div>
+</body></html>

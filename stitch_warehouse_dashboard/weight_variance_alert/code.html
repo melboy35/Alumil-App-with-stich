@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Weight Variance Alert</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec1313",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#120a0a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-300">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-md mx-auto border-x border-zinc-800 shadow-2xl">
+<!-- Top App Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-zinc-800/50">
+<div class="text-white flex size-12 shrink-0 items-center justify-start cursor-pointer" data-icon="close">
+<span class="material-symbols-outlined text-zinc-400">close</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Weight Discrepancy</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-zinc-400">info</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto pb-8">
+<!-- Alert Header -->
+<div class="flex flex-col items-center pt-8 pb-4">
+<div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-4xl">warning</span>
+</div>
+<h1 class="text-white tracking-light text-[28px] font-bold leading-tight px-6 text-center">
+                    Variance Detected!
+                </h1>
+<p class="text-zinc-400 text-base font-normal leading-normal pb-3 pt-2 px-8 text-center">
+                    The scale reading exceeds the allowed tolerance for this inventory batch.
+                </p>
+</div>
+<!-- Context Item -->
+<div class="mx-4 mb-6 bg-zinc-900/50 rounded-xl border border-zinc-800">
+<div class="flex items-center gap-4 px-4 min-h-[72px] py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-12 border border-zinc-700" data-alt="Aluminum industrial profile stack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAzd7jM76-EjC0HEXvZ1N6dsdPCINMocHNYDFAJygMcSBx2egyXlB9--vBK9RfGpHifsxd5hDKsyjM7_TJcbqqt5x6xw-60yhloeBynJAqxXM1Sy3LdJA4qVMY0_t2_s7IJo3D7g_WLkW4xDjSBXrzbg4z1yggOVqDYF4QBBz3y_rx_TtrV4POGJs86kSe_pYRj3ukOId35AbP8gW-BrI-or3ZL6x7nN06O_6IRqAxtbJeA4GV9-6gdBkrgBjvMUGuhTJkaLAw_HUH4");'>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-white text-sm font-medium leading-tight line-clamp-1">Aluminum Profile - Alumil M11000</p>
+<p class="text-zinc-500 text-xs font-normal leading-normal">Batch ID: AL-99823412</p>
+</div>
+</div>
+</div>
+<!-- Stats Comparison -->
+<div class="flex flex-col gap-4 p-4">
+<div class="flex gap-4">
+<div class="flex min-w-[140px] flex-1 flex-col gap-1 rounded-xl p-5 bg-zinc-900 border border-zinc-800">
+<p class="text-zinc-400 text-xs font-medium uppercase tracking-wider">Expected</p>
+<p class="text-white tracking-tight text-3xl font-bold leading-tight">124.5<span class="text-lg ml-1 font-medium">kg</span></p>
+<p class="text-zinc-500 text-xs font-medium">System Record</p>
+</div>
+<div class="flex min-w-[140px] flex-1 flex-col gap-1 rounded-xl p-5 bg-primary/10 border-2 border-primary">
+<p class="text-primary text-xs font-bold uppercase tracking-wider">Actual</p>
+<p class="text-white tracking-tight text-3xl font-bold leading-tight">139.9<span class="text-lg ml-1 font-medium text-white/70">kg</span></p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-sm font-bold">trending_up</span>
+<p class="text-primary text-sm font-bold leading-normal">+12.4%</p>
+</div>
+</div>
+</div>
+<!-- Detailed Difference -->
+<div class="bg-zinc-900/30 p-4 rounded-lg flex justify-between items-center border border-zinc-800/50">
+<span class="text-zinc-400 text-sm">Weight Difference</span>
+<span class="text-primary font-bold">+15.4 kg</span>
+</div>
+</div>
+<!-- Action Area -->
+<div class="px-4 pt-6 flex flex-col gap-3">
+<button class="w-full h-14 bg-zinc-800 hover:bg-zinc-700 text-white rounded-xl font-bold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined">restart_alt</span>
+                    Recalculate Weight
+                </button>
+<button class="w-full h-14 bg-primary hover:bg-red-600 text-white rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 transition-all">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+                    Admin Override
+                </button>
+<div class="flex justify-between mt-4">
+<button class="flex items-center gap-2 text-zinc-500 hover:text-white px-2 py-2 text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-lg">report</span>
+                        Report Error
+                    </button>
+<button class="flex items-center gap-2 text-zinc-500 hover:text-white px-2 py-2 text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-lg">help</span>
+                        Help
+                    </button>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="p-4 bg-zinc-900/50 border-t border-zinc-800 flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-zinc-600 text-sm">lock</span>
+<span class="text-zinc-600 text-[10px] uppercase tracking-widest font-bold">Secure Inventory Operation</span>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Item Details - Alumil Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FFB800",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#0A0A0A",
+                        "card-dark": "#161616",
+                        "border-dark": "#262626",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen pb-32">
+<header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-border-dark px-4 py-3 flex items-center justify-between">
+<button class="p-2 -ml-2 hover:bg-slate-100 dark:hover:bg-card-dark rounded-full transition-colors">
+<span class="material-icons-round align-middle">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-semibold">Item Details</h1>
+<button class="p-2 -mr-2 hover:bg-slate-100 dark:hover:bg-card-dark rounded-full transition-colors">
+<span class="material-icons-round align-middle text-primary">edit</span>
+</button>
+</header>
+<main class="p-4 space-y-6 max-w-lg mx-auto">
+<section class="bg-white dark:bg-card-dark rounded-3xl overflow-hidden border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="relative aspect-square w-full bg-slate-100 dark:bg-neutral-800 flex items-center justify-center p-8">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-icons-round text-8xl text-slate-300 dark:text-neutral-700">architecture</span>
+</div>
+<div class="relative z-10 w-48 h-48 border-4 border-primary rounded-lg flex items-center justify-center opacity-80">
+<div class="w-32 h-32 border-2 border-primary/50 rounded-sm"></div>
+</div>
+<div class="absolute bottom-4 right-4 bg-primary text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Profile
+                </div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-primary font-bold text-sm tracking-widest uppercase">M11000 Alutherm Plus</p>
+<h2 class="text-2xl font-bold mt-1">S77-620</h2>
+</div>
+<div class="text-right">
+<span class="text-xs text-slate-500 dark:text-slate-400 block mb-1 uppercase tracking-tighter">Total Stock</span>
+<span class="text-xl font-bold text-primary">142.5m</span>
+</div>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                    Standard window profile with high thermal insulation. Suitable for tilt and turn systems.
+                </p>
+</div>
+</section>
+<section class="grid grid-cols-3 gap-3">
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark text-center">
+<span class="material-icons-round text-primary mb-1 text-xl">straighten</span>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Dimensions</p>
+<p class="font-semibold text-sm">77 x 62 mm</p>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark text-center">
+<span class="material-icons-round text-primary mb-1 text-xl">fitness_center</span>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Weight</p>
+<p class="font-semibold text-sm">1.42 kg/m</p>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark text-center">
+<span class="material-icons-round text-primary mb-1 text-xl">category</span>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Alloy</p>
+<p class="font-semibold text-sm">EN AW 6060</p>
+</div>
+</section>
+<section class="flex gap-3">
+<button class="flex-1 bg-primary hover:bg-yellow-500 text-black font-bold py-4 rounded-2xl flex items-center justify-center transition-transform active:scale-95">
+<span class="material-icons-round mr-2">swap_horiz</span>
+                Move Item
+            </button>
+<button class="flex-1 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark font-bold py-4 rounded-2xl flex items-center justify-center transition-transform active:scale-95">
+<span class="material-icons-round mr-2 text-primary">print</span>
+                Label
+            </button>
+</section>
+<section class="space-y-3">
+<div class="flex justify-between items-end px-1">
+<h3 class="text-lg font-bold">Current Locations</h3>
+<span class="text-xs text-slate-500">3 Racks</span>
+</div>
+<div class="space-y-2">
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-slate-100 dark:bg-neutral-800 rounded-xl flex items-center justify-center">
+<span class="material-icons-round text-primary">grid_view</span>
+</div>
+<div>
+<p class="font-bold">Rack A-12</p>
+<p class="text-xs text-slate-500">Section B / Level 3</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-lg">84.0m</p>
+<p class="text-[10px] text-emerald-500 font-bold uppercase tracking-widest">In Stock</p>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-2xl border border-slate-200 dark:border-border-dark flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-slate-100 dark:bg-neutral-800 rounded-xl flex items-center justify-center">
+<span class="material-icons-round text-primary">grid_view</span>
+</div>
+<div>
+<p class="font-bold">Rack B-04</p>
+<p class="text-xs text-slate-500">Section A / Level 1</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-lg">58.5m</p>
+<p class="text-[10px] text-emerald-500 font-bold uppercase tracking-widest">In Stock</p>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<div class="flex justify-between items-end px-1">
+<h3 class="text-lg font-bold">Movement History</h3>
+<button class="text-xs text-primary font-bold">See All</button>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-2xl border border-slate-200 dark:border-border-dark overflow-hidden">
+<div class="p-4 border-b border-slate-100 dark:border-border-dark flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg flex items-center justify-center">
+<span class="material-icons-round text-sm">add</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Stock Inbound</p>
+<p class="text-[10px] text-slate-500">Oct 24, 2023 • 09:15 AM</p>
+</div>
+</div>
+<span class="text-sm font-bold text-emerald-500">+120.0m</span>
+</div>
+<div class="p-4 border-b border-slate-100 dark:border-border-dark flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 rounded-lg flex items-center justify-center">
+<span class="material-icons-round text-sm">remove</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Picking Order #842</p>
+<p class="text-[10px] text-slate-500">Oct 23, 2023 • 03:45 PM</p>
+</div>
+</div>
+<span class="text-sm font-bold text-rose-500">-34.5m</span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center">
+<span class="material-icons-round text-sm">sync</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Transfer: A12 to B04</p>
+<p class="text-[10px] text-slate-500">Oct 22, 2023 • 11:20 AM</p>
+</div>
+</div>
+<span class="text-sm font-bold text-blue-500">20.0m</span>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/95 ios-blur border-t border-slate-200 dark:border-border-dark px-2 pb-6 pt-2 z-50">
+<div class="flex justify-around items-center">
+<a class="flex flex-col items-center p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-icons-round">person_outline</span>
+<span class="text-[10px] mt-1">Admin</span>
+</a>
+<a class="flex flex-col items-center p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-icons-round">home</span>
+<span class="text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-icons-round">center_focus_weak</span>
+<span class="text-[10px] mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-icons-round">sell</span>
+<span class="text-[10px] mt-1">Rack</span>
+</a>
+<a class="flex flex-col items-center p-2 bg-slate-100 dark:bg-white/5 rounded-2xl border border-primary/20 text-primary transition-colors" href="#">
+<span class="material-icons-round">search</span>
+<span class="text-[10px] mt-1">Search</span>
+</a>
+</div>
+</nav>
+
+</body></html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Confirm Hard Allocation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ecc813",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center p-4 justify-between max-w-lg mx-auto">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Confirm Allocation</h1>
+</div>
+<div class="bg-primary/20 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                Review
+            </div>
+</div>
+</header>
+<main class="flex-1 max-w-lg mx-auto w-full pb-32">
+<!-- Stats Section -->
+<div class="p-4">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-2 text-gray-500 dark:text-[#b9b49d]">
+<span class="material-symbols-outlined text-sm">scale</span>
+<p class="text-sm font-medium leading-normal">Total Weight Estimate</p>
+</div>
+<p class="text-3xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white">1,450 <span class="text-lg font-normal">kg</span></p>
+</div>
+</div>
+<!-- Section Header -->
+<div class="px-4 py-2 flex items-center justify-between">
+<h3 class="text-gray-900 dark:text-white text-lg font-bold leading-tight">Shipment #SHP-9920</h3>
+<span class="text-xs text-gray-500 dark:text-[#b9b49d]">6 Items Loaded</span>
+</div>
+<!-- Allocation List -->
+<div class="flex flex-col gap-px bg-gray-200 dark:bg-gray-800">
+<!-- Item 1 -->
+<div class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 items-center justify-between group">
+<div class="flex items-start gap-4">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-12">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-semibold leading-none mb-1">AL-P102</p>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-sm text-[#b9b49d]">grid_view</span>
+<p class="text-[#b9b49d] text-sm font-normal">Rack: <span class="text-gray-900 dark:text-gray-200 font-medium">B-12-04</span></p>
+</div>
+<p class="text-primary text-sm font-medium">Quantity: 45 units</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex cursor-pointer items-center justify-center">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-6 w-6 rounded border-2 border-gray-300 dark:border-gray-600 transition-all peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 items-center justify-between group">
+<div class="flex items-start gap-4">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-12">
+<span class="material-symbols-outlined">settings_input_component</span>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-semibold leading-none mb-1">ACC-GASKET-01</p>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-sm text-[#b9b49d]">grid_view</span>
+<p class="text-[#b9b49d] text-sm font-normal">Rack: <span class="text-gray-900 dark:text-gray-200 font-medium">A-01-02</span></p>
+</div>
+<p class="text-primary text-sm font-medium">Quantity: 200 units</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex cursor-pointer items-center justify-center">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-6 w-6 rounded border-2 border-gray-300 dark:border-gray-600 transition-all peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 items-center justify-between group">
+<div class="flex items-start gap-4">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-12">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-semibold leading-none mb-1">AL-P205-EXT</p>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-sm text-[#b9b49d]">grid_view</span>
+<p class="text-[#b9b49d] text-sm font-normal">Rack: <span class="text-gray-900 dark:text-gray-200 font-medium">C-04-01</span></p>
+</div>
+<p class="text-primary text-sm font-medium">Quantity: 12 units</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex cursor-pointer items-center justify-center">
+<input class="peer sr-only" type="checkbox"/>
+<div class="h-6 w-6 rounded border-2 border-gray-300 dark:border-gray-600 transition-all peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 items-center justify-between group">
+<div class="flex items-start gap-4">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-12">
+<span class="material-symbols-outlined">construction</span>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-semibold leading-none mb-1">BRACKET-HD-04</p>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-sm text-[#b9b49d]">grid_view</span>
+<p class="text-[#b9b49d] text-sm font-normal">Rack: <span class="text-gray-900 dark:text-gray-200 font-medium">D-10-12</span></p>
+</div>
+<p class="text-primary text-sm font-medium">Quantity: 80 units</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex cursor-pointer items-center justify-center">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-6 w-6 rounded border-2 border-gray-300 dark:border-gray-600 transition-all peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Warning Disclaimer -->
+<div class="p-6">
+<div class="flex gap-3 items-start bg-amber-500/5 p-4 rounded-lg border border-amber-500/20">
+<span class="material-symbols-outlined text-amber-500 text-xl">warning</span>
+<p class="text-xs text-amber-600 dark:text-amber-200 leading-relaxed font-medium">
+                    Ensure all items are physically staged and verified before confirming. This action will commit inventory to Shipment #SHP-9920 and cannot be easily undone.
+                </p>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-[#1E1E1E]/90 backdrop-blur-xl border-t border-gray-200 dark:border-gray-800 p-4 pb-8 safe-area-bottom">
+<div class="max-w-lg mx-auto flex flex-col gap-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold text-lg py-4 rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-primary/20">
+                Execute Hard Allocation
+            </button>
+<button class="w-full py-2 text-sm text-gray-500 dark:text-[#b9b49d] font-medium text-center">
+                Cancel and Review Shipment
+            </button>
+</div>
+</footer>
+</body></html>
